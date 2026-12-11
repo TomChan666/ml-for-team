@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# CSMAR 原始导出包（单文件 237—448MB，超出 GitHub 100MB 单文件上限，不入库）
+*仅供中山大学使用*/
+*.xlsx~
+
+# 提取过程中的中间文件
+data/processed/_tmp/
+
+# 旧版残缺导出（16 科目，已被 data/processed 取代，勿再入库）
+data/raw/CG_Co.xlsx
+data/raw/FS_Combas.xlsx
