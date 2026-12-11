@@ -147,8 +147,23 @@ TASKS = [
 ]
 
 
+def _resolve_src(src):
+    """定位原始 CSMAR 包。
+
+    原始包体积过大不入库，可能放在仓库根目录，也可能放在仓库上一级目录
+    （例如 Desktop/ST预警小组作业/ 下）。依次在这两处查找，都找不到再报错。
+    """
+    for base in (ROOT, os.path.dirname(ROOT)):
+        cand = os.path.join(base, src)
+        if os.path.exists(cand):
+            return cand
+    raise FileNotFoundError(
+        f"找不到原始包：{src}\n已查找：{ROOT}\n        {os.path.dirname(ROOT)}"
+    )
+
+
 def extract(src, dst, mapping):
-    path = os.path.join(ROOT, src)
+    path = _resolve_src(src)
     sheet = pc.load_workbook(path).get_sheet_by_index(0)
     rows = sheet.iter_rows()
 
