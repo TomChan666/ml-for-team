@@ -1,0 +1,11 @@
+# AI 辅助生成。受限源件、数据明细、生成结果和公开附件只保留在本地。
+/data/
+/outputs/
+/local/
+/evidence/
+__pycache__/
+*.py[cod]
+*.xlsx
+*.pdf
+.env
+*.log
