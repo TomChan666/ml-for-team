@@ -5,14 +5,21 @@ from hashlib import sha256
 from datetime import datetime
 import csv
 import json
+import os
+import re
 import subprocess
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data/raw"
-MID = ROOT / "data/processed"
-OUT = ROOT / "outputs"
+# 独立复跑只在项目 local 目录下建新批次，公用已固定的公开文档。
+BATCH = os.environ.get("ST_REPLAY_BATCH", "")
+if BATCH and not re.fullmatch(r"verify_\d{8}_\d{6}_\d{6}", BATCH):
+    raise ValueError("批次名不合法")
+RESULT = ROOT / "local" / BATCH if BATCH else ROOT
+RAW = RESULT / "data/raw"
+MID = RESULT / "data/processed"
+OUT = RESULT / "outputs"
 REF = ROOT / "references"
 MAIN = "6542c8f464002a0db4822221e8fb736864fdf983"
 OWN = "18cbd5d3bd6c351e1b8d7cbf670cbeff12c2827a"
