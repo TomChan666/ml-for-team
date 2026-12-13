@@ -531,7 +531,7 @@ if __name__ == "__main__":
         "--original-zip",
         required=True,
         type=Path,
-        help="已解密的第一周联调 ZIP 文件",
+        help="外层解压后得到的第一周联调 ZIP 文件",
     )
     args = parser.parse_args()
     # 从审核版本中取静态说明和核查程序。只有原包哈希一致才允许复制。

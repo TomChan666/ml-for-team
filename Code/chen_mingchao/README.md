@@ -2,7 +2,7 @@
 
 【AI 辅助生成｜Codex · GPT-6｜2026-12-13｜本人已反馈总体核查无明显问题，组内验收待完成】
 
-**[第一周组内交接与下载](handoff/README.md)**　·　[加密文件](handoff/week1_20261213.rar)
+**[第一周组内交接与下载](handoff/README.md)**　·　[直接下载交接包（ZIP）](handoff/week1_20261213.zip)
 
 组员先按交接说明取用工作簿、20 条试做案例和补充表。下文所列 `outputs/`、`data/processed/` 为本地运行路径。涉及林沛成的旧模型对照请同时查阅新版核对结果。
 
@@ -52,4 +52,4 @@ python -B -X utf8 scripts/run_all.py --verify
 - 案例详表（`outputs/trial.csv`） 含原始行号。财报以冻结年度表从 1 起计，工作表使用原 Excel 行号。事件证据（`outputs/notice_checks.csv`） 保留原因码、原文、备注、变更前后及原件链接。金额核对（`outputs/amount_checks.csv`） 和 比较列（`outputs/comparison_checks.csv`） 均按 PDF 文件页序。
 - 核查底表（`data/processed/review_panel.parquet`） 用于筛查，库内 `turnover` 为上年期末代理值。原件试算（`outputs/statement_trial.csv`） 只在当期年报列明期初时计算周转率，增长率取当期年报的上年比较数。字典（`outputs/delivery_fields.csv`） 分列两种定义。时间、证据、原因等事后字段不能输入预测模型。
 - 逐年候选（`outputs/annual_candidates.csv`） 中 `candidate1/2` 为事件位置候选，`covered1/2` 是主库时间覆盖标志，`time1/2` 额外要求年报严格早于评分且总体时间足够。空白表示覆盖不足。年度分母（`outputs/annual_counts.csv`）、缺失原因（`outputs/missing_reasons.csv`）、极值（`outputs/extreme_cases.csv`） 和 回算（`outputs/recalculation.csv`） 方便核对。
-- [任务勾选](notes/plan.md)、[关键会话](records/交互)、[审阅记录](records/审阅.md) 保留实际推进、审查及改正。组内交接件和 5 张补充表加密提供，运行日志、解密明细和公告 PDF 保留在本地。课程最终附件仍需由小组按授权范围汇总，本目录仅覆盖本轮三项任务。
+- [任务勾选](notes/plan.md)、[关键会话](records/交互)、[审阅记录](records/审阅.md) 保留实际推进、审查及改正。交接包可直接解压，内含原始联调 ZIP 和 5 张补充表。运行日志和公告 PDF 保留在本地。课程最终附件仍需由小组按授权范围汇总，本目录仅覆盖本轮三项任务。

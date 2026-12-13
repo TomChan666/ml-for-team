@@ -2,9 +2,9 @@
 
 ## 陈铭超 · 第一周交接（2026-12-13）
 
-[下载组内加密包](Code/chen_mingchao/handoff/week1_20261213.rar)　｜　[交接顺序和模型版本说明](Code/chen_mingchao/handoff/README.md)　｜　[试做程序与复现说明](Code/chen_mingchao/README.md)
+[下载第一周交接包（ZIP）](Code/chen_mingchao/handoff/week1_20261213.zip)　｜　[交接顺序和模型版本说明](Code/chen_mingchao/handoff/README.md)　｜　[试做程序与复现说明](Code/chen_mingchao/README.md)
 
-请先阅读交接说明。经授权的组员可向陈铭超单独索取密码。原包保留第一周试做记录，正式样本与两窗标签待三方共同确认。
+下载后可直接解压，无需密码。请先阅读交接说明。原包保留第一周试做记录，正式样本与两窗标签待三方共同确认。
 
 本分支保留下方早期导出说明。当前试做以主库 `6542c8f` 为准，`18cbd5d` 仅用于补证，具体版本见[输入记录](Code/chen_mingchao/references/inputs.csv)。本节由 AI 辅助整理。
 
