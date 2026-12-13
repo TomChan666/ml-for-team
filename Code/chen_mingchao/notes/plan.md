@@ -7,7 +7,8 @@
 - [x] 3 读取诊断。前提为输入匹配。核行列、字段、单位、键、缺失、冲突、权限可见性，严禁未经核实补值。见 outputs/diagnostics.json 和 input_fields.csv，600018 两条上市经历已标出。
 - [x] 4 单表清理。先查异常，保留原值和排除记录，检查清理后的键、时间及候选事件。见 outputs/cleaning.json、listing_intervals.csv、column_map.csv 和两个 exceptions 表。
 - [x] 5 连接与随访。通过单表核验后校验基数、双侧匹配、数值及两个窗口的时间条件。见 outputs/joins.csv、flow.csv、coverage.csv 以及各连接左右未匹配清单。
-- [ ] 6a 计算九项指标和字典。仅从已审查面板试算，核实单位、分母、连续性、有效数及回算。证据待填。
+- [x] 6a 计算九项指标和字典。仅从已审查面板试算，核实单位、分母、连续性、有效数及回算。见 outputs/annual_counts.csv、extreme_cases.csv、ratio_summary.csv、variable_dictionary.csv、missing_reasons.csv 和 recalculation.csv。
+- [ ] 6b1 公开原件。通过 6a 后固定公告、年报的来源和哈希，核日期与文本位置，隔离冲突。证据待填。
 - [ ] 6b 试做与证据。前步通过后形成真实约 20 条四类候选，逐条列出处、核查意见、证据强弱，原码与公告证据可查。证据待填。
 - [ ] 7 交付。完成前述范围审查后从原始版本复跑、读回、核对文件与计数，交说明、代码、记录与结果。证据待填。
 - [ ] 账户与首版。只有真实授权页面、原始首发材料或可验证的版本证据可作确认。不能从历史导出推断现时权限。
