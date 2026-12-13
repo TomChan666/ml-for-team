@@ -1,13 +1,17 @@
 # 陈铭超 · 第一周财报指标与首次风险警示试做
 
-【AI 辅助生成｜Codex · GPT-6｜2026-12-13｜待本人复核】
+【AI 辅助生成｜Codex · GPT-6｜2026-12-13｜本人已反馈总体核查无明显问题，组内验收待完成】
 
-[项目仓库](https://github.com/TomChan666/ml-for-team) 的个人分支 `dev/TomChan666`，工作目录 `Code/chen_mingchao`。本次按《财报指标与ST预警研究方案》第 1 页分工和第 6—7 页定义，完成来源与覆盖核查、边界试做、九项指标和变量字典。主库取 `6542c8f`，补充材料取 `18cbd5d`，复跑代码版本为 `bacf463`。本次未推送。后续文档提交号可用下方命令核对。
+**[第一周组内交接与下载](handoff/README.md)**　·　[加密文件](handoff/week1_20261213.rar)
+
+组员先按交接说明取用工作簿、20 条试做案例和补充表。下文所列 `outputs/`、`data/processed/` 为本地运行路径。涉及林沛成的旧模型对照请同时查阅新版核对结果。
+
+[项目仓库](https://github.com/TomChan666/ml-for-team) 的个人分支 `dev/TomChan666`，工作目录 `Code/chen_mingchao`。本次按《财报指标与ST预警研究方案》第 1 页分工和第 6—7 页定义，完成来源与覆盖核查、边界试做、九项指标和变量字典。主库取 `6542c8f`，补充材料取 `18cbd5d`，复跑代码版本为 `bacf463`。个人分支最新提交号可用下方命令核对。
 
 ## 先看这三份
 
-1. [第一周核查工作簿](outputs/陈铭超_第一周试做与核查.xlsx) 有 15 页。先看目录，再到“本人复核”通过年报或公告链接查看原件。浅黄色 4 列由本人填写，请另存签认副本。已编辑的原工作簿有校验保护。
-2. [20 条试做表](outputs/trial_20.csv) 和同名 [Parquet 文件](data/processed/trial_20.parquet) 可用于检查键、时间和字段。优先用 Parquet 保留代码前导零。20 条均由真实记录有目的地选取，覆盖首次警示候选、摘帽后再警示、直接退市待核、晚披露四类，每类 5 条。C14 同时迟报。C15 为吸收合并退出。C16 只用迟报的年报作证。不可用这批选案估计总体发生率。
+1. 第一周核查工作簿（`outputs/陈铭超_第一周试做与核查.xlsx`） 有 15 页。先看目录，再到“本人复核”通过年报或公告链接查看原件。浅黄色 4 列由本人填写，请另存签认副本。已编辑的原工作簿有校验保护。
+2. 20 条试做表（`outputs/trial_20.csv`） 和同名 Parquet 文件（`data/processed/trial_20.parquet`） 可用于检查键、时间和字段。优先用 Parquet 保留代码前导零。20 条均由真实记录有目的地选取，覆盖首次警示候选、摘帽后再警示、直接退市待核、晚披露四类，每类 5 条。C14 同时迟报。C15 为吸收合并退出。C16 只用迟报的年报作证。不可用这批选案估计总体发生率。
 3. [事件表主体号核对](docs/specs/主体键核对.md) 说明队友的发现如何用于警示直连。全部 810 个主体均有匹配。退市须保留证券，避免把 B 股退出日期套给 A 股。两种警示归并方法在当前底表取到相同的候选日期。
 
 ## 结果与可用范围
@@ -21,11 +25,11 @@
 |原件比对|34 份年报，30 份公告。188 个金额中，156 项合并金额相符，22 项与库中不一致，10 项同额但公司未编合并报表|差异为海源复材 5 项、宝塔实业 4 项、太安堂 7 项、天沃科技 6 项。铖昌科技无子公司，两份年报明确未编合并表|
 |原件试算|10 条九项齐全，2 条只有八项。合计 106 个有效值|其余 1 条无合并报表，1 条同日、6 条晚报。14 组可核对的前报里，5 组资产数与本期年初不等|
 
-[方案与时点](docs/specs/任务与口径.md) 保留项目日终口径和课堂严格日期口径。仅有日期时，试算采用严格早于。两窗左开右闭。正式判定须先找最早明确实施的公开决定，排除单纯的可能提示，再核风险集、退出、随访与首版金额。第一年已警示者在第二窗按方案记 0 并单列，组内 v1.1 第 4.2 节改为剔除并计数。两份文件在此处不同，正式标签留空。本轮规模按元取自然对数，组内按百万元，详见[口径差异](docs/specs/任务与口径.md)。退出前无警示须能查实才可记 0。
+[方案与时点](docs/specs/任务与口径.md) 保留项目日终口径和课堂严格日期口径。仅有日期时，试算采用严格早于。两窗左开右闭。正式判定须先找最早明确实施的公开决定，排除单纯的可能提示，再核风险集、退出、随访与首版金额。第一年已警示者在第二窗按方案记 0 并单列，组内 v1.1.1 第 4.2 节改为剔除并计数。两份文件在此处不同，正式标签留空。本轮规模按元取自然对数，组内按百万元，详见[口径差异](docs/specs/任务与口径.md)。退出前无警示须能查实才可记 0。
 
 ### 核查两处日期疑点
 
-- 明德生物。主库第 1064 行和历史第 2044 行把公告及实施记在 2025 年 4 月 21、22 日。巨潮的[风险提示](https://static.cninfo.com.cn/finalpage/2026-04-18/1225115454.PDF)和[正式公告第 1 页](https://static.cninfo.com.cn/finalpage/2026-04-21/1225132337.PDF)表明，2026 年 4 月 21 日明确公告，22 日实施。工作簿“日期冲突”和 [差异表](outputs/date_conflict.csv) 单列改变窗口位置的 3 条，未回写原表，也未用 2026 年个案延长全库随访。
+- 明德生物。主库第 1064 行和历史第 2044 行把公告及实施记在 2025 年 4 月 21、22 日。巨潮的[风险提示](https://static.cninfo.com.cn/finalpage/2026-04-18/1225115454.PDF)和[正式公告第 1 页](https://static.cninfo.com.cn/finalpage/2026-04-21/1225132337.PDF)表明，2026 年 4 月 21 日明确公告，22 日实施。工作簿“日期冲突”和 差异表（`outputs/date_conflict.csv`） 单列改变窗口位置的 3 条，未回写原表，也未用 2026 年个案延长全库随访。
 - 紫鑫药业。[公告第 1 页](https://static.cninfo.com.cn/finalpage/2023-04-29/1216701340.PDF)同时出现 2023 年和 2022 年的 5 月 5 日。工作簿“警示与退出”见 C18。底表 `text_warning` 隔离 3 条，明德的 `event_conflict` 另隔离 3 条。查看叠加疑点后的 `review_window1` 和 `review_window2`。两个原始 `w*_check` 仅留对照。
 
 ## 复现
@@ -40,12 +44,12 @@ python -B -X utf8 scripts/run_all.py
 python -B -X utf8 scripts/run_all.py --verify
 ```
 
-已有完整结果时可直接执行最后一行。常规运行重建自动结果，底表与年报不手工改写。独立复跑模式在 `local/verify_*` 新目录中从固定 Git 对象重建十份输入，复用经校验的公开原件，比较结果、类型、行序和数值。每次另存 `local/runs/` 日志与运行清单。[最近一次结果清单](outputs/last_run.json) 记录实际时间、版本、源文件、依赖与结果哈希。若提示已编辑工作簿，请保留签认副本，使用独立目录重建。
+已有完整结果时可直接执行最后一行。常规运行重建自动结果，底表与年报不手工改写。独立复跑模式在 `local/verify_*` 新目录中从固定 Git 对象重建十份输入，复用经校验的公开原件，比较结果、类型、行序和数值。每次另存 `local/runs/` 日志与运行清单。最近一次结果清单（`outputs/last_run.json`） 记录实际时间、版本、源文件、依赖与结果哈希。若提示已编辑工作簿，请保留签认副本，使用独立目录重建。
 
 ## 核验路径
 
-- [数据来源与权限](references/来源与权限.md)、[输入哈希](references/inputs.csv)、[字段源名](outputs/column_map.csv)、[诊断](outputs/diagnostics.json)、[连接](outputs/joins.csv)、[筛选](outputs/flow.csv) 和 [随访](outputs/coverage.csv) 可追溯入样过程。两侧未匹配、日期逆序、同键例外及排除行保存在 `data/processed/`。
-- [案例详表](outputs/trial.csv) 含原始行号。财报以冻结年度表从 1 起计，工作表使用原 Excel 行号。[事件证据](outputs/notice_checks.csv) 保留原因码、原文、备注、变更前后及原件链接。[金额核对](outputs/amount_checks.csv) 和 [比较列](outputs/comparison_checks.csv) 均按 PDF 文件页序。
-- [核查底表](data/processed/review_panel.parquet) 用于筛查，库内 `turnover` 为上年期末代理值。[原件试算](outputs/statement_trial.csv) 只在当期年报列明期初时计算周转率，增长率取当期年报的上年比较数。[字典](outputs/delivery_fields.csv) 分列两种定义。时间、证据、原因等事后字段不能输入预测模型。
-- [逐年候选](outputs/annual_candidates.csv) 中 `candidate1/2` 为事件位置候选，`covered1/2` 是主库时间覆盖标志，`time1/2` 额外要求年报严格早于评分且总体时间足够。空白表示覆盖不足。[年度分母](outputs/annual_counts.csv)、[缺失原因](outputs/missing_reasons.csv)、[极值](outputs/extreme_cases.csv) 和 [回算](outputs/recalculation.csv) 方便核对。
-- [任务勾选](notes/plan.md)、[关键会话](records/交互)、[审阅记录](records/审阅.md) 保留实际推进、审查及改正。工作簿、明细、运行日志和 PDF 均留在本地，未加入新增 Git 提交。课程最终附件仍需由小组按授权范围汇总，本目录仅覆盖本轮三项任务。
+- [数据来源与权限](references/来源与权限.md)、[输入哈希](references/inputs.csv)、字段源名（`outputs/column_map.csv`）、诊断（`outputs/diagnostics.json`）、连接（`outputs/joins.csv`）、筛选（`outputs/flow.csv`） 和 随访（`outputs/coverage.csv`） 可追溯入样过程。两侧未匹配、日期逆序、同键例外及排除行保存在 `data/processed/`。
+- 案例详表（`outputs/trial.csv`） 含原始行号。财报以冻结年度表从 1 起计，工作表使用原 Excel 行号。事件证据（`outputs/notice_checks.csv`） 保留原因码、原文、备注、变更前后及原件链接。金额核对（`outputs/amount_checks.csv`） 和 比较列（`outputs/comparison_checks.csv`） 均按 PDF 文件页序。
+- 核查底表（`data/processed/review_panel.parquet`） 用于筛查，库内 `turnover` 为上年期末代理值。原件试算（`outputs/statement_trial.csv`） 只在当期年报列明期初时计算周转率，增长率取当期年报的上年比较数。字典（`outputs/delivery_fields.csv`） 分列两种定义。时间、证据、原因等事后字段不能输入预测模型。
+- 逐年候选（`outputs/annual_candidates.csv`） 中 `candidate1/2` 为事件位置候选，`covered1/2` 是主库时间覆盖标志，`time1/2` 额外要求年报严格早于评分且总体时间足够。空白表示覆盖不足。年度分母（`outputs/annual_counts.csv`）、缺失原因（`outputs/missing_reasons.csv`）、极值（`outputs/extreme_cases.csv`） 和 回算（`outputs/recalculation.csv`） 方便核对。
+- [任务勾选](notes/plan.md)、[关键会话](records/交互)、[审阅记录](records/审阅.md) 保留实际推进、审查及改正。组内交接件和 5 张补充表加密提供，运行日志、解密明细和公告 PDF 保留在本地。课程最终附件仍需由小组按授权范围汇总，本目录仅覆盖本轮三项任务。
