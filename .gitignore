@@ -16,3 +16,6 @@ data/processed/_tmp/
 # 旧版残缺导出（16 科目，已被 data/processed 取代，勿再入库）
 data/raw/CG_Co.xlsx
 data/raw/FS_Combas.xlsx
+
+# 报告渲染中间产物
+report/_preview.html
