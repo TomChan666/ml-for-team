@@ -11,7 +11,8 @@
 - [x] 6b1 公开原件。通过 6a 后固定公告、年报的来源和哈希，核日期与文本位置，隔离冲突。见 references/public_sources.csv、public_hashes.csv、disclosure_index.csv、outputs/public_documents.csv 及 evidence/pdf/。
 - [x] 6b2 金额定位。以冻结 PDF 和年报公布日核对同年表头、单位、项目和首列，列页码与差异。见 outputs/amount_checks.csv 和 comparison_checks.csv。
 - [x] 6b3 队友补充的主体键。按 P06、P08 直接读取原始主体号，比较警示和退市两种连接方法及多证券情形。见 docs/specs/主体键核对.md、outputs/identity_counts.csv、identity_comparison.csv、exit_if_id_only.csv。
-- [ ] 6b 试做与证据。前步通过后形成真实约 20 条四类候选，逐条列出处、核查意见、证据强弱，原码与公告证据可查。证据待填。
+- [x] 6b 试做与证据。前步通过后形成真实约 20 条四类候选，逐条列出处、核查意见、证据强弱，原码与公告证据可查。见 outputs/trial.csv、trial_20.csv、statement_trial.csv、notice_checks.csv、date_conflict.csv、annual_candidates.csv 和 data/processed/review_panel.parquet。
+- [ ] 7a 结果和字典。逐表核对字段、键、有效数及来源，生成带空白人工栏的工作簿，读回逐格验证。证据待填。
 - [ ] 7 交付。完成前述范围审查后从原始版本复跑、读回、核对文件与计数，交说明、代码、记录与结果。证据待填。
 - [ ] 账户与首版。只有真实授权页面、原始首发材料或可验证的版本证据可作确认。不能从历史导出推断现时权限。
 - [ ] 人工抽核与签认。由本人核实原件、记录差异和判断。程序、AI 和独立子代理的核查均不能代签。
