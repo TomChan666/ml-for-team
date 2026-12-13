@@ -10,7 +10,7 @@
 - [x] 6a 计算九项指标和字典。仅从已审查面板试算，核实单位、分母、连续性、有效数及回算。见 outputs/annual_counts.csv、extreme_cases.csv、ratio_summary.csv、variable_dictionary.csv、missing_reasons.csv 和 recalculation.csv。
 - [x] 6b1 公开原件。通过 6a 后固定公告、年报的来源和哈希，核日期与文本位置，隔离冲突。见 references/public_sources.csv、public_hashes.csv、disclosure_index.csv、outputs/public_documents.csv 及 evidence/pdf/。
 - [x] 6b2 金额定位。以冻结 PDF 和年报公布日核对同年表头、单位、项目和首列，列页码与差异。见 outputs/amount_checks.csv 和 comparison_checks.csv。
-- [ ] 6b3 队友补充的主体键。按 P06、P08 直接读取原始主体号，比较警示和退市两种连接方法及多证券情形。证据待填。
+- [x] 6b3 队友补充的主体键。按 P06、P08 直接读取原始主体号，比较警示和退市两种连接方法及多证券情形。见 docs/specs/主体键核对.md、outputs/identity_counts.csv、identity_comparison.csv、exit_if_id_only.csv。
 - [ ] 6b 试做与证据。前步通过后形成真实约 20 条四类候选，逐条列出处、核查意见、证据强弱，原码与公告证据可查。证据待填。
 - [ ] 7 交付。完成前述范围审查后从原始版本复跑、读回、核对文件与计数，交说明、代码、记录与结果。证据待填。
 - [ ] 账户与首版。只有真实授权页面、原始首发材料或可验证的版本证据可作确认。不能从历史导出推断现时权限。
