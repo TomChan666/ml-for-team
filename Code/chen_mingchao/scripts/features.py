@@ -18,7 +18,7 @@ VAR = {
         "小数",
     ),
     "turnover": (
-        "资产周转率",
+        "资产周转率（代理）",
         "2 × revenue / (total_assets + prev_total_assets)",
         "次",
     ),
@@ -161,7 +161,7 @@ def run():
                     "当期对数要求资产正值"
                     if key == "log_assets"
                     else (
-                        "期初、期末资产均为正"
+                        "上年期末暂代期初，两者可能不同，正式值须核年报期初"
                         if key == "turnover"
                         else "试算，不代表通过首版检查"
                     )
