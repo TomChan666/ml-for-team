@@ -1,5 +1,13 @@
 # ml-for-team
 
+## 陈铭超 · 第一阶段核查（2026-12-14）
+
+**[12 月 15 日数据完备性复核](Code/chen_mingchao/checks/README.md)**　原包与入库金额逐项一致。底表 28,001 行中有 3 行共 5 个原始空值，首版与警示史覆盖另计。
+
+[直接下载第一阶段交接包（ZIP）](Code/chen_mingchao/phase1/phase1_20261214.zip)　｜　[结果与复现方法](Code/chen_mingchao/phase1/README.md)　｜　[数据章节初稿](Code/chen_mingchao/phase1/数据章节初稿.md)　｜　[审查记录](Code/chen_mingchao/records/第一阶段审阅.md)
+
+无需密码。先看工作簿“核查导航”，可定位 5 条晚报测试记录。两窗候选仍待逐户核实，尚无通过全部审核的建模记录。以下第一周材料保留作版本对照。本节由 AI 辅助整理。
+
 ## 陈铭超 · 第一周交接（2026-12-13）
 
 [下载第一周交接包（ZIP）](Code/chen_mingchao/handoff/week1_20261213.zip)　｜　[交接顺序和模型版本说明](Code/chen_mingchao/handoff/README.md)　｜　[试做程序与复现说明](Code/chen_mingchao/README.md)
