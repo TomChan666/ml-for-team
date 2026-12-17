@@ -1,0 +1,3 @@
+﻿listed_co_id,year,w2_label_excl_old,w2_split_old,w2_label_excl_new,w2_split_new,symbol,short_name,delist_date,reason
+10872,2014,0.0,train,,train,601299,中国北车,2015-05-20,D1 前退市（首年末前证券退出），v1.3 条件口径 w2_label_excl 剔除记未知
+105075,2016,0.0,train,,train,601313,江南嘉捷,2018-02-28,D1 前退市（首年末前证券退出），v1.3 条件口径 w2_label_excl 剔除记未知

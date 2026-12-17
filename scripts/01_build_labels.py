@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
 """01_build_labels.py —— 从全历史 STK_ITEMCHANGE 生成「终身首次戴帽事件表」
 
-口径：docs/研究口径约定_v1.3.md（2026-12-16 定稿）
+口径：docs/研究口径约定_v1.3.md（2026-12-16 定稿；2026-12-17 按全历史表补入 9 家退出主体修订）
   - 判定以 1998-04-27（ST 制度实施）起的全历史 STK_ITEMCHANGE 为准；
   - 「终身首次」：同一 InstitutionID 全历史最早一条戴帽记录；
   - 主表收录终身首次的生效年度（ChangeDate）落在 2014—2025 的主体，共 540 个；
   - 事件日主口径仍用 DeclareDate（公告日），ChangeDate（生效日）另存；
-  - 2014 年以前已戴帽的主体进入「退出名单」（与 v1.2 主样本交集为 413 家）。
+  - 2014 年以前已戴帽的主体进入「退出名单」（与 v1.3 主样本交集为 422 家）。
 
 产出：
   data/processed/st_first_events.csv                540 行，含 institution_id 与 listed_co_id 两列
-  data/processed/excluded_pre2014_st_mainboard.csv 413 行（需传入 --model-table，与主样本取交集）
+  data/processed/excluded_pre2014_st_mainboard.csv 422 行（需传入 --model-table，与主样本取交集）
 
 不做什么：
   - 不按 Symbol 建 ListedCoID 映射：事件表自带 InstitutionID，与名录 ListedCoID 一致。
   - 不在这里剔除板块/金融业：主样本过滤属于特征侧步骤 1；本脚本只按建模表主体名单
-    给退出名单做交集（413 家）。
+    给退出名单做交集（422 家）。
   - 不改写原始文件：旧导出 STK_ITEMCHANGE.xlsx 保留，全历史导出另存
     STK_ITEMCHANGE_full.xlsx。
 
@@ -28,7 +28,7 @@
   6. 540 的 institution_id 与 listed_co_id 完全一致，行业/板块无缺失
   7. 540 按生效年度逐年合计 540
   8. 旧 728 表与新 540 对账：540 ⊂ 旧 728，旧 728 − 540 = 188 且全为 2014 前首次
-  9. 若传入 --model-table：退出名单 413 家 / 5,469 行，余 31,901 行 / 2,851 家
+  9. 若传入 --model-table：退出名单 422 家 / 5,510 行，余 32,017 行 / 2,871 家（v1.3 实测）
 
 用法：
     python scripts/01_build_labels.py
@@ -75,15 +75,15 @@ EXPECT_POST2025_FIRST = 88
 EXPECT_POS_2026_ANNOUNCE = 2       # 2025-12-31 公告、2026 生效，不入 540
 EXPECT_OLD_FIRST = 728
 
-# 主样本与退出名单目标（v1.2 建模表，2026-12-16 核对）
-EXPECT_MAIN_ROWS = 37370
-EXPECT_MAIN_FIRMS = 3264
-EXPECT_EXIT_FIRMS = 413
-EXPECT_EXIT_ROWS = 5469
-EXPECT_KEPT_ROWS = 31901
-EXPECT_KEPT_FIRMS = 2851
-EXPECT_EXIT_IN_OLD_728 = 181
-EXPECT_EXIT_NOT_OLD_728 = 232
+# 主样本与退出名单目标（v1.3 建模表实测，2026-12-17 核定）
+EXPECT_MAIN_ROWS = 37527
+EXPECT_MAIN_FIRMS = 3293
+EXPECT_EXIT_FIRMS = 422
+EXPECT_EXIT_ROWS = 5510
+EXPECT_KEPT_ROWS = 32017
+EXPECT_KEPT_FIRMS = 2871
+EXPECT_EXIT_IN_OLD_728 = 185
+EXPECT_EXIT_NOT_OLD_728 = 237
 
 MAIN_COLUMNS = [
     "institution_id", "listed_co_id", "symbol", "short_name_st",
@@ -500,7 +500,7 @@ def compare_with(model_csv, first):
 def main():
     ap = argparse.ArgumentParser(description="生成终身首次戴帽事件表（口径 v1.3）")
     ap.add_argument("--model-table", default=None,
-                    help="可选：v1.2 建模表 CSV，用于生成 413 家主样本退出名单")
+                    help="可选：v1.3 建模表 CSV，用于生成 422 家主样本退出名单")
     ap.add_argument("--compare", default=None,
                     help="可选：与旧建模表 first_st_date 对账")
     ap.add_argument("--out", default=None,

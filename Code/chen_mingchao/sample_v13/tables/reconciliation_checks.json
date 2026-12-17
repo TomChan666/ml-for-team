@@ -1,0 +1,30 @@
+{
+  "old_main_rows": 37370,
+  "old_kept_rows": 31901,
+  "new_pre_rows": 37527,
+  "new_main_rows": 32071,
+  "added_rows": 170,
+  "added_firms": 29,
+  "removed_kept_rows": 0,
+  "removed_pre_rows": 13,
+  "removed_pre_firms": 2,
+  "all_removed_pre_are_excluded": true,
+  "added_firms_absent_old_table": true,
+  "added_firms_all_later_financial": true,
+  "all_added_rows_in_main_sample": true,
+  "identity_31901_plus_170": true,
+  "identity_37527_minus_5456": true,
+  "old_excluded_minus_new_excluded": 13,
+  "new_only_pos_w1_rows": 3,
+  "new_only_pos_w2_rows": 3,
+  "new_only_pos_firms": 3,
+  "added_firms_with_any_540_event": 7,
+  "added_firms_with_positive_labels": 3,
+  "conditional_adjustment_rows": 2,
+  "inputs_sha256": {
+    "lpc_v12_labeled.csv": "f1219beae9f007ca2dfbf9ef5e17a1cc957646f271c573f1008c152196360668",
+    "机器学习-lpc-建模表_带标签.csv": "9ff440a3f8dda4d96b90bde934c881264e3e2dad516aab3c9c5c6c436080e113",
+    "excluded_pre2014_st_mainboard.csv": "f999937decaa837b445a0a8d3fce148dbe25a99efc95767c13d9d98657a4ea38"
+  },
+  "generated_at": "2026-12-17T11:38:18.995073+08:00"
+}

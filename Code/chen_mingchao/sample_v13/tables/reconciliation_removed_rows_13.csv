@@ -1,0 +1,14 @@
+﻿listed_co_id,symbol,short_name,year,board,old_v12_industry_code,old_v12_industry_name,roster_industry_code,roster_industry_name,roster_industry_is_J,is_main_board,excluded_pre2014
+101420,000958,东方能源,2019,SZ_main,D44,电力、热力生产和供应业,J69,其他金融业,True,True,True
+101420,000958,东方能源,2020,SZ_main,D44,电力、热力生产和供应业,J69,其他金融业,True,True,True
+101420,000958,东方能源,2021,SZ_main,D44,电力、热力生产和供应业,J69,其他金融业,True,True,True
+101420,000958,电投产融,2022,SZ_main,D44,电力、热力生产和供应业,J69,其他金融业,True,True,True
+101420,000958,电投产融,2023,SZ_main,D44,电力、热力生产和供应业,J69,其他金融业,True,True,True
+106281,600599,熊猫金控,2016,SH_main,F51,批发业,J69,其他金融业,True,True,True
+106281,600599,熊猫金控,2017,SH_main,F51,批发业,J69,其他金融业,True,True,True
+106281,600599,熊猫金控,2018,SH_main,F51,批发业,J69,其他金融业,True,True,True
+106281,600599,熊猫金控,2019,SH_main,F51,批发业,J69,其他金融业,True,True,True
+106281,600599,*ST 熊猫,2020,SH_main,F51,批发业,J69,其他金融业,True,True,True
+106281,600599,ST 熊猫,2021,SH_main,F51,批发业,J69,其他金融业,True,True,True
+106281,600599,ST 熊猫,2022,SH_main,F51,批发业,J69,其他金融业,True,True,True
+106281,600599,ST 熊猫,2023,SH_main,F51,批发业,J69,其他金融业,True,True,True

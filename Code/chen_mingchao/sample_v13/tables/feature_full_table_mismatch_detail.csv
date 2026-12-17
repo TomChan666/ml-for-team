@@ -1,0 +1,7 @@
+﻿listed_co_id,symbol,short_name,year,board,is_main_board,is_excluded_pre2014,in_main_sample,mismatch_features,reason
+101420,000958,电投产融,2024,SZ_main,True,True,False,"aturn,rev_growth,d_roa,d_lev,d_ocf_ta",上一年度为金融业 J，被先筛后算的年度面板排除；步骤1按完整面板计算
+103199,300023,*ST 宝德,2021,ChiNext,False,False,False,"aturn,rev_growth,d_roa,d_lev,d_ocf_ta",上一年度为金融业 J，被先筛后算的年度面板排除；步骤1按完整面板计算
+106281,600599,ST 熊猫,2024,SH_main,True,True,False,"aturn,rev_growth,d_roa,d_lev,d_ocf_ta",上一年度为金融业 J，被先筛后算的年度面板排除；步骤1按完整面板计算
+10145687,688287,观典防务,2022,STAR,False,False,False,"aturn,rev_growth,d_roa,d_lev,d_ocf_ta",上一年度为原新三板等旧代码年份，被板块筛选排除；步骤1按完整面板计算
+10182536,301192,泰祥股份,2022,ChiNext,False,False,False,"aturn,rev_growth,d_roa,d_lev,d_ocf_ta",上一年度为原新三板等旧代码年份，被板块筛选排除；步骤1按完整面板计算
+10217636,301321,翰博高新,2022,ChiNext,False,False,False,"aturn,rev_growth,d_roa,d_lev,d_ocf_ta",上一年度为原新三板等旧代码年份，被板块筛选排除；步骤1按完整面板计算
