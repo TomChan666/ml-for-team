@@ -286,7 +286,7 @@ def main():
         "feature_mismatches_vs_lpc": mismatches,
         "feature_mismatches_full_table": mismatches_full,
         "all_main_sample_features_exact_match": bool(all(v == 0 for v in mismatches.values())),
-        "full_table_note": "全表 52,453 行中 6 行差异均不在主样本：3 行上一年度为金融业 J（000958 FY2024、300023 FY2021、600599 FY2024），3 行为 2022 年转板后首年、上一年为原新三板代码（688287、301192、301321）；主样本 32,071 行 0 差异。明细见 feature_full_table_mismatch_detail.csv",
+        "full_table_note": "全表 52,453 行中 6 行差异均不在主样本：3 行上一年度为金融业 J（000958 FY2024、300023 FY2021、600599 FY2024），3 行为 2022 年转板后首年、上一年为原新三板代码（688287、301192、301321）；主样本 32,017 行（422 更正后）0 差异。明细见 feature_full_table_mismatch_detail.csv",
         "main_missing_by_feature": main_missing,
         "main_missing_reason_counts": miss_reason,
         "prior_year_rows_with_amounts": int(has_prev.sum()),

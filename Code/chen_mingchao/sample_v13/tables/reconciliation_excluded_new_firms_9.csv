@@ -1,0 +1,10 @@
+﻿listed_co_id,symbol,short_name,board,n_new_rows_vs_old_v12,new_years,industry_sequence,roster_latest_year,roster_latest_industry,roster_latest_industry_name,latest_is_financial_J,excluded_after_correction,excluded_rows,remaining_main_rows,pre2014_first_st_date,pre2014_first_change_date,pre2014_first_reason,pre2014_reason_class,n_put_on_full,in_old_728_candidate,in_old_v13_table_any_year,w1_pos_rows_remaining,w2_pos_rows_remaining,w1_train_pos_rows,w2_train_pos_rows
+105,600864,哈投股份,SH_main,6,2012-2017,"2012:D44, 2013:D44, 2014:D44, 2015:D44, 2016:D44, 2017:D44",2025,J67,资本市场服务,True,True,6,0,2004-04-30,2004-05-10,S1503,财务类,1,False,False,0,0,0,0
+101590,000567,海德股份,SZ_main,6,2012-2017,"2012:K70, 2013:K70, 2014:K70, 2015:K70, 2016:K70, 2017:K70",2025,J69,其他金融业,True,True,6,0,2002-04-17,2002-04-18,S1501,财务类,1,False,False,0,0,0,0
+101668,000617,石油济柴,SZ_main,5,2012-2016,"2012:C34, 2013:C34, 2014:C34, 2015:C34, 2016:C34",2025,J66,货币金融服务,True,True,5,0,2013-03-29,2013-04-01,S1501,财务类,2,True,False,0,0,0,0
+101743,000416,民生投资,SZ_main,3,2012-2014,"2012:F52, 2013:F52, 2014:F52",2023,J69,其他金融业,True,True,3,0,2001-04-27,2001-04-30,S1501,财务类,2,True,False,0,0,0,0
+102336,000009,中国宝安,SZ_main,12,2012-2023,"2012:S90, 2013:S90, 2014:S90, 2015:S90, 2016:S90, 2017:S90, 2018:S90, 2019:S90, 2020:S90, 2021:S90, 2022:S90, 2023:S90",2025,J69,其他金融业,True,True,12,0,1999-04-29,1999-04-30,S1505,待核实,1,False,False,0,0,0,0
+104889,600053,中江地产,SH_main,6,2012-2017,"2012:K70, 2013:K70, 2014:K70, 2015:K70, 2016:K70, 2017:K70",2025,J67,资本市场服务,True,True,6,0,2003-04-29,2003-04-30,"S1501,S1502",财务类,2,False,False,0,0,0,0
+105849,600139,西部资源,SH_main,8,2012-2019,"2012:B09, 2013:B09, 2014:B09, 2015:B09, 2016:C36, 2017:C36, 2018:C36, 2019:C36",2021,J66,货币金融服务,True,True,8,0,2003-04-10,2003-04-11,S1501,财务类,3,True,False,0,0,0,0
+105940,600155,*ST 宝硕,SH_main,4,2012-2015,"2012:C26, 2013:C26, 2014:C29, 2015:C29",2025,J67,资本市场服务,True,True,4,0,2007-02-14,2007-02-16,S1508,其他,1,False,False,0,0,0,0
+106453,600695,大江股份,SH_main,4,2012-2015,"2012:C13, 2013:C13, 2014:C13, 2015:C13",2021,J67,资本市场服务,True,True,4,0,2003-04-28,2003-04-29,"S1501,S1502,S1504",混合,2,True,False,0,0,0,0

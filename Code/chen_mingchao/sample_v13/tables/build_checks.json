@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-17T11:14:37.537279+08:00",
+  "generated_at": "2026-12-17T23:24:09.159163+08:00",
   "python": "3.13.12",
   "pandas": "3.0.6",
-  "rules": "v1.3 (main 3251007; 540 events; 413 exclusions)",
+  "rules": "v1.3 + 2026-12-17 退出名单修正 (540 events; 422 exclusions incl. 9 newly found pre-2014 ST)",
   "inputs_sha256": {
     "fs_combas_annual.parquet": "2ad33ce41b856d1fc3022cd3b7b0f4fdf9e4eb9e040d2eabc1a2d8081a6571f8",
     "fs_comins_annual.parquet": "a748c04d09710d6c01854ebec5077571d259eaa9e3d5090796954f0b946177c4",
     "fs_comscfd_annual.parquet": "411a1aeb2ded9bb9c8c8d197720c516346bbbc2b14debcd3a342fe2e39723fe9",
     "st_first_events.csv": "d8b0194fe58fcc4d6e4f3ba0f53304a6f3daebe3f0a3a7e9802147824d7ae441",
-    "excluded_pre2014_st_mainboard.csv": "f999937decaa837b445a0a8d3fce148dbe25a99efc95767c13d9d98657a4ea38",
+    "excluded_pre2014_st_mainboard.csv": "7b24c3a842b5b5d01cbe9d1247dd16181461cfd9ff80cbd890d39b6449b1cd0d",
     "STK_LISTEDCOINFOANL.xlsx": "fd100e7c58e32317360d2f4a678a400820ce15176d60c1b8a50c85d13c87855d",
     "CG_Co.xlsx": "fe5f9f105389dc3b5e8164fead59c5aa353af6d042711886a01adcca69f1a13b",
     "TRDNEW_Co.xlsx": "8e78fa1d8634700a18dc676db2c3e227a22fe7c267cf4572d216d6b9e27398fd",
@@ -78,23 +78,23 @@
     },
     "main_board_pre_exclusion_rows": 37527,
     "main_board_pre_exclusion_subjects": 3293,
-    "excluded_flag_rows": 5456,
-    "excluded_flag_subjects": 413,
-    "main_sample_rows": 32071,
-    "main_sample_subjects": 2880
+    "excluded_flag_rows": 5510,
+    "excluded_flag_subjects": 422,
+    "main_sample_rows": 32017,
+    "main_sample_subjects": 2871
   },
   "timing_status_main": {
-    "正常": 32070,
+    "正常": 32016,
     "评分日前已退市": 1
   },
   "disclosure_main": {
-    "提前公布": 30230,
-    "当日公布": 1751,
+    "提前公布": 30180,
+    "当日公布": 1747,
     "晚报": 90
   },
-  "main_rows_missing_roster_exact": 1656,
+  "main_rows_missing_roster_exact": 1647,
   "main_rows_missing_roster_by_year": {
-    "2012": 1655,
+    "2012": 1646,
     "2014": 1
   },
   "feature_missing_main": {
@@ -102,14 +102,14 @@
     "opm": 3,
     "lev": 0,
     "wc_ta": 1,
-    "aturn": 2881,
-    "rev_growth": 2881,
+    "aturn": 2872,
+    "rev_growth": 2872,
     "size": 0,
     "ocf_ta": 0,
     "ocf_td": 0,
-    "d_roa": 2880,
-    "d_lev": 2880,
-    "d_ocf_ta": 2880
+    "d_roa": 2871,
+    "d_lev": 2871,
+    "d_ocf_ta": 2871
   },
   "compare_with_lpc": {
     "mine_rows": 52453,
@@ -125,8 +125,8 @@
       "IndustryCode": 0,
       "IndustryName": 0,
       "is_main_board": 0,
-      "is_excluded_pre2014": 0,
-      "in_main_sample": 0,
+      "is_excluded_pre2014": 54,
+      "in_main_sample": 54,
       "timing_status": 0,
       "disclosure_status": 0,
       "first_st_date": 0,
@@ -144,6 +144,8 @@
       "d_lev": 0,
       "d_ocf_ta": 0
     },
-    "all_columns_match": true
+    "mismatch_rows_any_column": 54,
+    "all_columns_match": false,
+    "expected_diff_note": "与林沛成 12-16 表相比，若仅 is_excluded_pre2014 与 in_main_sample 各差 54 行，即为本次新增 9 家 2014 前已戴帽退出所致；其余字段应完全一致"
   }
 }

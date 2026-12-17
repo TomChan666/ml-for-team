@@ -10,7 +10,7 @@
 口径依据
 --------
 - docs/研究口径约定_v1.2.md：样本范围、披露时点、第二窗与特征设定。
-- docs/研究口径约定_v1.3.md：540 例终身首次事件、413 家退出名单。
+- docs/研究口径约定_v1.3.md：540 例终身首次事件；退出名单按全历史首次在 2014 年前且落入当前主板候选生成（2026-12-17 更正后 422 家 / 5,510 行）。
 - 课程《04-2》六项质量标准；《04-3》唯一键、连接、双侧差集与样本变化；
   《04-4》先写公式与有效条件再计算；《04-5》企业+报告年唯一、年度滞后、
   严格区分缺期与缺值、以实际公布时间做信息可得性判断。
@@ -393,6 +393,7 @@ def compare_with_lpc(mine: pd.DataFrame, lpc_csv: Path) -> dict:
         return res
     res["key_sets_equal"] = bool((a[key].values == b[key].values).all())
     diffs = {}
+    mism_rows = np.zeros(len(a), dtype=bool)
     for c in cols:
         if c not in b.columns:
             diffs[c] = "missing_in_lpc"
@@ -411,8 +412,15 @@ def compare_with_lpc(mine: pd.DataFrame, lpc_csv: Path) -> dict:
             x = a[c].fillna("").astype(str).str.strip()
             y = b[c].fillna("").astype(str).str.strip()
             diffs[c] = int((x != y).sum())
+            if diffs[c]:
+                mism_rows |= (x != y)
     res["column_mismatches"] = diffs
+    res["mismatch_rows_any_column"] = int(mism_rows.sum())
     res["all_columns_match"] = all(v == 0 for v in diffs.values())
+    res["expected_diff_note"] = (
+        "与林沛成 12-16 表相比，若仅 is_excluded_pre2014 与 in_main_sample 各差 54 行，"
+        "即为本次新增 9 家 2014 前已戴帽退出所致；其余字段应完全一致"
+    )
     return res
 
 
@@ -420,7 +428,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fin-dir", required=True, help="含三张 parquet、事件表、退出名单的目录")
     ap.add_argument("--raw-dir", required=True, help="含名录、CG_Co、TRDNEW_Co、IAR_Rept 的目录")
-    ap.add_argument("--lpc-model", required=True, help="林沛成 v1.3 建模表 CSV")
+    ap.add_argument("--lpc-model", required=True, help="林沛成 12-16 v1.3 建模表 CSV（按 413 旧名单生成，用于核对除更正列外字段）")
     ap.add_argument("--out-dir", required=True)
     args = ap.parse_args()
     fin_dir, raw_dir, out_dir = Path(args.fin_dir), Path(args.raw_dir), Path(args.out_dir)
@@ -500,7 +508,7 @@ def main():
         "generated_at": datetime.datetime.now().astimezone().isoformat(),
         "python": platform.python_version(),
         "pandas": pd.__version__,
-        "rules": "v1.3 (main 3251007; 540 events; 413 exclusions)",
+        "rules": "v1.3 + 2026-12-17 退出名单修正 (540 events; 422 exclusions incl. 9 newly found pre-2014 ST)",
         "inputs_sha256": hashes,
         "roster_meta": meta,
         "panel_counts": panel_counts,
