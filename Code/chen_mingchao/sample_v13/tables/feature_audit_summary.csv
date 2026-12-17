@@ -1,0 +1,13 @@
+﻿variable,mismatch_vs_lpc,main_missing_n,main_missing_pct
+roa,0,0,0.0
+opm,0,3,0.0094
+lev,0,0,0.0
+wc_ta,0,1,0.0031
+aturn,0,2881,8.9832
+rev_growth,0,2881,8.9832
+size,0,0,0.0
+ocf_ta,0,0,0.0
+ocf_td,0,0,0.0
+d_roa,0,2880,8.9801
+d_lev,0,2880,8.9801
+d_ocf_ta,0,2880,8.9801

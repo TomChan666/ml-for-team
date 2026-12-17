@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-12-17T11:14:37.537279+08:00",
+  "python": "3.13.12",
+  "pandas": "3.0.6",
+  "rules": "v1.3 (main 3251007; 540 events; 413 exclusions)",
+  "inputs_sha256": {
+    "fs_combas_annual.parquet": "2ad33ce41b856d1fc3022cd3b7b0f4fdf9e4eb9e040d2eabc1a2d8081a6571f8",
+    "fs_comins_annual.parquet": "a748c04d09710d6c01854ebec5077571d259eaa9e3d5090796954f0b946177c4",
+    "fs_comscfd_annual.parquet": "411a1aeb2ded9bb9c8c8d197720c516346bbbc2b14debcd3a342fe2e39723fe9",
+    "st_first_events.csv": "d8b0194fe58fcc4d6e4f3ba0f53304a6f3daebe3f0a3a7e9802147824d7ae441",
+    "excluded_pre2014_st_mainboard.csv": "f999937decaa837b445a0a8d3fce148dbe25a99efc95767c13d9d98657a4ea38",
+    "STK_LISTEDCOINFOANL.xlsx": "fd100e7c58e32317360d2f4a678a400820ce15176d60c1b8a50c85d13c87855d",
+    "CG_Co.xlsx": "fe5f9f105389dc3b5e8164fead59c5aa353af6d042711886a01adcca69f1a13b",
+    "TRDNEW_Co.xlsx": "8e78fa1d8634700a18dc676db2c3e227a22fe7c267cf4572d216d6b9e27398fd",
+    "IAR_Rept.xlsx": "7d9c9cf9f98a9144eac68f37c855531cbac379485051cae22c7ee1fab939b238",
+    "机器学习-lpc-建模表.csv": "187982474c5df8a829e9c3be3d1a3b80e2919f15cbe4558abc693db5cf25e921"
+  },
+  "roster_meta": {
+    "roster_rows": 53417,
+    "roster_symbols": 5764,
+    "roster_subjects": 5758,
+    "roster_years": [
+      2013,
+      2025
+    ],
+    "roster_missing_year_rows_filled": 27195,
+    "roster_missing_year_by_year_filled": {
+      "2012": 5758,
+      "2013": 3222,
+      "2014": 3106,
+      "2015": 2916,
+      "2016": 2477,
+      "2017": 2092,
+      "2018": 1991,
+      "2019": 1781,
+      "2020": 1331,
+      "2021": 911,
+      "2022": 611,
+      "2023": 393,
+      "2024": 349,
+      "2025": 257
+    },
+    "multi_code_subjects": 6,
+    "cg_symbol_duplicates_dropped": 1,
+    "tr_symbol_duplicates_dropped": 0,
+    "code_rule_counts": {
+      "名录年度代码": 55151,
+      "年末无在上市代码（沿用名录代码）": 25460,
+      "按年末在上市代码修正": 1
+    }
+  },
+  "panel_counts": {
+    "bs_rows": 57831,
+    "fin_rows": 57831,
+    "inc_unmatched": 0,
+    "cf_unmatched": 1,
+    "panel_rows": 56660,
+    "panel_subjects": 5758,
+    "panel_years": [
+      2012,
+      2025
+    ],
+    "unmatched_fin_rows": 1171
+  },
+  "timing_counts": {
+    "iar_annual_rows": 64449,
+    "iar_dup_symbol_accper": 0
+  },
+  "scope_counts": {
+    "after_code_match": 56660,
+    "after_drop_board": 53734,
+    "after_drop_financial": 52453,
+    "boards_after_scope": {
+      "SZ_main": 18845,
+      "SH_main": 18682,
+      "ChiNext": 11924,
+      "STAR": 3002
+    },
+    "main_board_pre_exclusion_rows": 37527,
+    "main_board_pre_exclusion_subjects": 3293,
+    "excluded_flag_rows": 5456,
+    "excluded_flag_subjects": 413,
+    "main_sample_rows": 32071,
+    "main_sample_subjects": 2880
+  },
+  "timing_status_main": {
+    "正常": 32070,
+    "评分日前已退市": 1
+  },
+  "disclosure_main": {
+    "提前公布": 30230,
+    "当日公布": 1751,
+    "晚报": 90
+  },
+  "main_rows_missing_roster_exact": 1656,
+  "main_rows_missing_roster_by_year": {
+    "2012": 1655,
+    "2014": 1
+  },
+  "feature_missing_main": {
+    "roa": 0,
+    "opm": 3,
+    "lev": 0,
+    "wc_ta": 1,
+    "aturn": 2881,
+    "rev_growth": 2881,
+    "size": 0,
+    "ocf_ta": 0,
+    "ocf_td": 0,
+    "d_roa": 2880,
+    "d_lev": 2880,
+    "d_ocf_ta": 2880
+  },
+  "compare_with_lpc": {
+    "mine_rows": 52453,
+    "lpc_rows": 52453,
+    "mine_subjects": 5335,
+    "lpc_subjects": 5335,
+    "key_sets_equal": true,
+    "column_mismatches": {
+      "listed_co_id": 0,
+      "year": 0,
+      "symbol": 0,
+      "board": 0,
+      "IndustryCode": 0,
+      "IndustryName": 0,
+      "is_main_board": 0,
+      "is_excluded_pre2014": 0,
+      "in_main_sample": 0,
+      "timing_status": 0,
+      "disclosure_status": 0,
+      "first_st_date": 0,
+      "first_st_reason": 0,
+      "roa": 0,
+      "opm": 0,
+      "lev": 0,
+      "wc_ta": 0,
+      "aturn": 0,
+      "rev_growth": 0,
+      "size": 0,
+      "ocf_ta": 0,
+      "ocf_td": 0,
+      "d_roa": 0,
+      "d_lev": 0,
+      "d_ocf_ta": 0
+    },
+    "all_columns_match": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "inputs_sha256": {
+    "rebuilt_v13_table.parquet": "0fffb5cc6c3bdfcbb20a5d93f9b0c3e646d6b9b5148b1070472fa52b4687d904",
+    "机器学习-lpc-建模表_带标签.csv": "9ff440a3f8dda4d96b90bde934c881264e3e2dad516aab3c9c5c6c436080e113",
+    "机器学习-lpc-现金流增量检验.csv": "6ab53bd0e613d1623ab7f61fc01ece3cacc3a662fd0d2cd4c14d04e9291255d2",
+    "fs_combas_annual.parquet": "2ad33ce41b856d1fc3022cd3b7b0f4fdf9e4eb9e040d2eabc1a2d8081a6571f8",
+    "fs_comins_annual.parquet": "a748c04d09710d6c01854ebec5077571d259eaa9e3d5090796954f0b946177c4",
+    "fs_comscfd_annual.parquet": "411a1aeb2ded9bb9c8c8d197720c516346bbbc2b14debcd3a342fe2e39723fe9"
+  },
+  "rows_checked": 52453,
+  "main_rows": 32071,
+  "raw_amount_missing_total_assets": 0,
+  "feature_mismatches_vs_lpc": {
+    "roa": 0,
+    "opm": 0,
+    "lev": 0,
+    "wc_ta": 0,
+    "aturn": 0,
+    "rev_growth": 0,
+    "size": 0,
+    "ocf_ta": 0,
+    "ocf_td": 0,
+    "d_roa": 0,
+    "d_lev": 0,
+    "d_ocf_ta": 0
+  },
+  "feature_mismatches_full_table": {
+    "roa": 0,
+    "opm": 0,
+    "lev": 0,
+    "wc_ta": 0,
+    "aturn": 6,
+    "rev_growth": 6,
+    "size": 0,
+    "ocf_ta": 0,
+    "ocf_td": 0,
+    "d_roa": 6,
+    "d_lev": 6,
+    "d_ocf_ta": 6
+  },
+  "all_main_sample_features_exact_match": true,
+  "full_table_note": "全表 52,453 行中 6 行差异均不在主样本：3 行上一年度为金融业 J（000958 FY2024、300023 FY2021、600599 FY2024），3 行为 2022 年转板后首年、上一年为原新三板代码（688287、301192、301321）；主样本 32,071 行 0 差异。明细见 feature_full_table_mismatch_detail.csv",
+  "main_missing_by_feature": {
+    "roa": 0,
+    "opm": 3,
+    "lev": 0,
+    "wc_ta": 1,
+    "aturn": 2881,
+    "rev_growth": 2881,
+    "size": 0,
+    "ocf_ta": 0,
+    "ocf_td": 0,
+    "d_roa": 2880,
+    "d_lev": 2880,
+    "d_ocf_ta": 2880
+  },
+  "main_missing_reason_counts": {
+    "no_prior_year_record_or_prev_total_assets_missing": 2880,
+    "aturn_current_revenue_missing": 1,
+    "aturn_avg_assets_nonpositive": 0,
+    "rev_growth_current_revenue_missing": 1,
+    "rev_growth_prev_revenue_nonpositive": 0,
+    "opm_revenue_missing": 2,
+    "opm_revenue_nonpositive": 1,
+    "wc_ta_current_items_missing": 1,
+    "d_roa_prior_roa_missing": 2880,
+    "d_lev_prior_lev_missing": 2880,
+    "d_ocf_ta_prior_ocf_missing": 2880
+  },
+  "prior_year_rows_with_amounts": 29191,
+  "prior_year_rows_with_late_or_missing_disclosure": 0,
+  "coverage_by_window": [
+    {
+      "window": "W1",
+      "valid_n": 19709,
+      "complete_7": 18643,
+      "complete_9": 18643,
+      "complete_12": 18643,
+      "coverage_12": 0.9459130346542188
+    },
+    {
+      "window": "W2",
+      "valid_n": 14517,
+      "complete_7": 13651,
+      "complete_9": 13651,
+      "complete_12": 13651,
+      "coverage_12": 0.9403458014741338
+    }
+  ],
+  "lpc_step5_common_n": {
+    "W1": {
+      "common_n": 18643,
+      "valid_n": 19709
+    },
+    "W2": {
+      "common_n": 13651,
+      "valid_n": 14517
+    }
+  },
+  "step5_common_subsample_matches_complete12": true,
+  "main_complete_counts": {
+    "complete_7": 29189,
+    "complete_9": 29189,
+    "complete_12": 29189
+  },
+  "generated_at": "2026-12-17T11:39:12.683772+08:00"
+}
