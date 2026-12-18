@@ -15,7 +15,7 @@
   B0-b 资产负债率（lev 降序）
 
 口径：
-  - 主样本 = in_main_sample（沪深主板非金融，已剔 413 家退出名单；按年板块/行业）。
+  - 主样本 = in_main_sample（沪深主板非金融，已剔 422 家退出名单；按年板块/行业）。
   - 主口径：W1 / W2 主分析（W2 首年已 ST 记 0）。
   - 条件分析：W2 条件分母（D1 时仍上市且尚未首次 ST；剔除首年已 ST 与 D1 前退市）。
   - 预测宽表含「口径」列：主口径 / 条件分析；同分按证券代码升序。
@@ -201,7 +201,7 @@ def main():
                      dtype={"symbol": str, "first_st_date": str})
     df["symbol"] = df["symbol"].str.zfill(6)
     df = df[df["in_main_sample"].astype(bool)].copy()
-    print(f"带标签建模表（主样本：沪深主板非金融，剔 413 家退出名单）: {len(df)} 行 / "
+    print(f"带标签建模表（主样本：沪深主板非金融，剔 422 家退出名单）: {len(df)} 行 / "
           f"{df['listed_co_id'].nunique()} 主体")
 
     wides, perfs = [], []

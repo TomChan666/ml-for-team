@@ -7,7 +7,7 @@
   - data/processed/fs_comins_annual.parquet   利润表（合并、年报）
   - data/processed/fs_comscfd_annual.parquet  现金流量表（直接法、合并、年报）
   - data/processed/st_first_events.csv         事件标签表（v1.3 定稿：540 个终身首次事件，1998 起全历史）
-  - data/processed/excluded_pre2014_st_mainboard.csv  退出名单（413 家，2014 前已戴帽且在原主样本内）
+  - data/processed/excluded_pre2014_st_mainboard.csv  退出名单（422 家，2014 前已戴帽且在原主样本内）
   - data/raw/STK_LISTEDCOINFOANL.xlsx         上市公司年度名录（含 ListedCoID、行业、板块代码）
   - data/raw/CG_Co.xlsx                       证券上市日期（ListedDate，按代码）
   - data/raw/TRDNEW_Co.xlsx                   证券退市日期（DelistedDate，按代码）
@@ -18,7 +18,7 @@
   - 机器学习-lpc-多代码与名录异常明细.csv      多代码主体逐年选码、缺名录代码、上市日冲突
   - 机器学习-lpc-披露日未匹配记录.csv          披露日匹配双侧未匹配（财报有/披露无，披露有/财报无）
 
-依据：docs/研究口径约定_v1.3.md（事件表定稿；540 事件 + 413 退出名单）
+依据：docs/研究口径约定_v1.3.md（事件表定稿；540 事件 + 422 退出名单）
       + docs/研究口径约定_v1.2.md（按评分时适用的板块、行业、上市状态与警示史判断；
         多代码隔离；保留原始输入与双侧未匹配记录）
       + docs/研究口径约定_v1.1.1.md（特征口径）
@@ -29,7 +29,7 @@
      已有其他在上市代码（如 103768 中航电测 300114→中航成飞 302132，FY2024 于 2025-02-17 才启用
      新代码），改用当年年末仍在上市的代码；多代码主体不再按行序去重，逐年对照明细另存；
   ③ 板块按证券代码分类补入 302（创业板）、689（科创板）；
-  ④ 事件表改读 v1.3 的 540 表；413 家退出名单保留在表内并打标 is_excluded_pre2014，
+  ④ 事件表改读 v1.3 的 540 表；422 家退出名单保留在表内并打标 is_excluded_pre2014，
      in_main_sample = is_main_board & ~is_excluded_pre2014（步骤3 起据此过滤主样本）；
   ⑤ 上市/退市时点按主体层面判定（同一主体任一代码在评分日 dt 有效上市即视为在险），
      不再因单一历史代码退市而误判整家已退市。
@@ -223,7 +223,7 @@ def main():
     m["d_lev"] = m["lev"] - m["lev_prev"]
     m["d_ocf_ta"] = m["ocf_ta"] - m["ocf_ta_prev"]
 
-    # ---------- 5. 首次戴帽事件（v1.3：540 表）+ 退出名单（413 家） ----------
+    # ---------- 5. 首次戴帽事件（v1.3：540 表）+ 退出名单（422 家） ----------
     lab_path = DATA / "processed" / "st_first_events.csv"
     lab = pd.read_csv(lab_path, encoding="utf-8-sig")
     lab["listed_co_id"] = lab["listed_co_id"].astype(int)
@@ -335,7 +335,7 @@ def main():
     n_dl = int((m["timing_status"] == "评分日前已退市").sum())
     print(f"  时点标记（保留在表内，由步骤2 置标签 NaN 剔除）: 评分日尚未上市 {n_nl} 行；评分日前已退市 {n_dl} 行")
     print("  披露时点分布:", m["disclosure_status"].value_counts().to_dict())
-    print(f"  退出名单标记（413 家中实际落在表内）: {int(m['is_excluded_pre2014'].sum())} 行 / "
+    print(f"  退出名单标记（422 家中实际落在表内）: {int(m['is_excluded_pre2014'].sum())} 行 / "
           f"{m.loc[m['is_excluded_pre2014'], 'listed_co_id'].nunique()} 家")
     print(f"  主样本（沪深主板非金融、非退出名单）: {int(m['in_main_sample'].sum())} 行 / "
           f"{m.loc[m['in_main_sample'], 'listed_co_id'].nunique()} 主体；"

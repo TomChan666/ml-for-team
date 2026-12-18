@@ -15,7 +15,7 @@
   1. 评分时点：CSMAR 实际公布日 + 4/30 日终截止，预测自 5/1 起算（E > Dt）。
        - 提前公布 / 当日公布：主口径保留；
        - 晚报（公布日 > Dt）、无披露日：主口径剔除（置标签 NaN，保留行）。
-  2. 样本：主样本 = 沪深主板非金融、且不在 413 家退出名单（in_main_sample）；
+  2. 样本：主样本 = 沪深主板非金融、且不在 422 家退出名单（in_main_sample）；
      退出名单整家退出建模样本（保留在表内，状态列标出）。
   3. 第一窗 W1：训练 2015—2019 / 验证 2020—2021 / 测试 2022—2023。
      第二窗 W2 主分析：训练 2014—2017 / 验证 2019 / 测试 2021—2022（2018、2020 留空档）。
@@ -286,16 +286,18 @@ def main():
                     ("时点异常-已退市", (df.loc[idx, "timing_status"] == "评分日前已退市")),
                     ("晚报", late.loc[idx]),
                     ("无披露日", no_disc.loc[idx]),
-                    ("不在切分年/空档", (g[spcol] == "").to_numpy()),
                 ]
                 for name, cond_s in steps:
                     c = rem & pd.Series(np.asarray(cond_s), index=idx)
                     row[f"剔除-{name}"] = int(c.sum())
                     rem &= ~c
                 comp = w1_complete if scheme == "W1" else w2_complete
-                # 右删失 = 随访不足（窗口未走完）
+                # 右删失 = 随访不足（窗口未走完）；先于「不在切分年」判定，避免被窗口外年份吞掉
                 c = rem & ~pd.Series(np.asarray(comp.loc[idx]), index=idx)
                 row["剔除-右删失"] = int(c.sum())
+                rem &= ~c
+                c = rem & pd.Series((g[spcol] == "").to_numpy(), index=idx)
+                row["剔除-不在切分年/空档"] = int(c.sum())
                 rem &= ~c
                 if cond:
                     c = rem & pd.Series(np.asarray(w2_first_year_st.loc[idx]), index=idx)
@@ -324,7 +326,7 @@ def main():
     # ---------- 分窗口/切分描述（主样本） ----------
     def report(label_col, split_col, name):
         d = df[(df[split_col] != "") & df["in_main_sample"]]
-        print(f"\n===== {name}（主样本：沪深主板非金融，已剔 413 家退出名单）=====")
+        print(f"\n===== {name}（主样本：沪深主板非金融，已剔 422 家退出名单）=====")
         for s in ["train", "valid", "test"]:
             sub = d[d[split_col] == s]
             sub = sub[sub[label_col].notna()]

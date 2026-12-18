@@ -92,7 +92,7 @@ def fig1():
             ax.text(b.get_x() + b.get_width() / 2, b.get_height(), fmt.format(v),
                     ha="center", va="bottom", fontsize=8.5)
         ax.set_ylim(0, max(d[col]) * 1.18)
-    fig.suptitle("图1　两窗口时间切分的样本与正例分布（v1.3 主样本：沪深主板非金融，剔 413 家退出名单）", fontsize=11)
+    fig.suptitle("图1　两窗口时间切分的样本与正例分布（v1.3 主样本：沪深主板非金融，剔 422 家退出名单）", fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.95])
     fig.savefig(OUT / "fig1_样本切分.png", bbox_inches="tight")
     plt.close(fig)
@@ -249,8 +249,13 @@ def fig6():
     ax.set_ylabel("测试集 AP")
     ax.set_ylim(0, 0.16)
     ax.legend(fontsize=8, frameon=False, ncol=2)
+    cov = {}
+    for win in ["W1", "W2"]:
+        r = d[(d["window"] == win) & (d["特征组"] == groups[0])].iloc[0]
+        cov[win] = (int(r["共同子样本数"]), int(r["有效切分样本数"]), r["共同子样本覆盖率"] * 100)
     ax.set_title("图6　现金流增量检验（H2）：7 项 → 9 项加入现金流后 AP 未上升；12 项为扩展\n"
-                 "（共同子样本：W1 18,643/19,709=94.6%，W2 13,651/14,517=94.0%；C 由 7 项基础组验证集选定后固定）",
+                 f"（共同子样本：W1 {cov['W1'][0]:,}/{cov['W1'][1]:,}={cov['W1'][2]:.1f}%，"
+                 f"W2 {cov['W2'][0]:,}/{cov['W2'][1]:,}={cov['W2'][2]:.1f}%；C 由 7 项基础组验证集选定后固定）",
                  fontsize=10.5)
     fig.tight_layout()
     fig.savefig(OUT / "fig6_现金流增量.png", bbox_inches="tight")

@@ -6,7 +6,7 @@
 输出：机器学习-lpc-预测分数.csv（window/split/listed_co_id/symbol/year/dt/label + 四类分数）
 
 口径：
-  - 主样本 = in_main_sample（沪深主板非金融，且不在 413 家退出名单；按年板块/行业）
+  - 主样本 = in_main_sample（沪深主板非金融，且不在 422 家退出名单；按年板块/行业）
   - B0-c 随机：随机打分（下限参照，兼作评价代码自检，AP 应≈正例率）
   - B0-a 净资产为负：lev > 1 记 1（等价净资产<0，财务类 ST 直接触发条件）
   - B0-b 资产负债率：按 lev 降序（经典困境先行指标）
@@ -115,7 +115,7 @@ def main():
     df = pd.read_csv(OUT / "机器学习-lpc-建模表_带标签.csv", dtype={"symbol": str})
     df["symbol"] = df["symbol"].str.zfill(6)
     df = df[df["in_main_sample"].astype(bool)].copy()
-    print(f"主样本（沪深主板非金融，剔 413 家退出名单）: {len(df)} 行 / {df['listed_co_id'].nunique()} 主体")
+    print(f"主样本（沪深主板非金融，剔 422 家退出名单）: {len(df)} 行 / {df['listed_co_id'].nunique()} 主体")
     results = [run_window(df, w, l, s) for w, l, s in WINDOWS]
     pred = pd.concat(results, ignore_index=True)
     pred.to_csv(OUT / "机器学习-lpc-预测分数.csv", index=False)
