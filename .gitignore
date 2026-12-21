@@ -22,3 +22,7 @@ report/_preview.html
 
 # 报告渲染产物（本地预览用，不入库）
 report/*.pdf
+
+# PPT 构建缓存
+report/ppt/*/.cache/
+report/ppt/*/.slidep/
