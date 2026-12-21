@@ -1,0 +1,53 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', display: 'flex', flexDirection: 'column', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', color: '#1A2230' }}>
+  <Box style={{ height: 6, background: '#1E4FA8', flexShrink: 0 }} />
+  <Box style={{ height: 120, padding: '14px 40px 0 40px', flexShrink: 0 }}>
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>五、研究局限性</Text>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>13</Text>
+    </Box>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1E4FA8', marginTop: 2, lineHeight: 1.25 }}>研究局限性与改进方向</Text>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 12 }} />
+  </Box>
+  <Box style={{ flex: 1, padding: '14px 40px 0 40px', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 24, height: 446, flexShrink: 0 }}>
+      <Box style={{ width: 384, height: 446, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 24, display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>01 · 数据与测量</Text>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.3, marginTop: 6 }}>数据与测量</Text>
+        <Box style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14 }}>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 财报科目取自当前导出数据，未逐家还原后续追溯重述</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• H3 因右删失（33.9%）只剩 2021 年截面</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 原因分类依赖公告原文人工归类，99 家原因码差异待核</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 财报均为合并口径，与母公司口径的差异未逐一检验</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 384, height: 446, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 24, display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>02 · 方法与推断</Text>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.3, marginTop: 6 }}>方法与推断</Text>
+        <Box style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14 }}>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 测试正例仅 83 / 85 个，AP 未给出置信区间</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 单年截面少，逐年 AP 在 0.05—0.22 间波动</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 样本仅沪深主板非金融，未覆盖创业板、科创板与北交所</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 仅用年报截面，未纳入市场交易、分析师预测与审计意见</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 384, height: 446, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 24, display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>03 · 改进方向</Text>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.3, marginTop: 6 }}>下一步可以做什么</Text>
+        <Box style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 14 }}>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 扩展数据：季报、审计意见、股权质押与治理结构</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 滚动评分截面与更长随访，估计 3 年以上的衰减</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 按误报成本与核查产能设阈值，接入真实尽调流程</Text>
+          <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.5 }}>• 在更长样本上复核 540 个事件与 422 家退出名单</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 16, flexShrink: 0 }} />
+    <Box style={{ height: 72, background: '#1E4FA8', borderRadius: 10, padding: '0 24px', display: 'flex', flexDirection: 'row', alignItems: 'center', flexShrink: 0 }}>
+      <Text style={{ fontSize: 22, color: '#FFFFFF', lineHeight: 1.4 }}>结论边界：本文的答案是「有排序力、衰减明显、只适合筛查」，而不是「能准确判定谁会 ST」。</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 44, padding: '0 40px', flexShrink: 0, display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>中山大学岭南学院 · 《经济金融机器学习》课程项目</Text>
+    <Text style={{ fontSize: 15, color: '#1E4FA8' }}>13</Text>
+  </Box>
+</Slide>

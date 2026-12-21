@@ -1,0 +1,42 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', display: 'flex', flexDirection: 'column', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', color: '#1A2230' }}>
+  <Box style={{ height: 6, background: '#1E4FA8', flexShrink: 0 }} />
+  <Box style={{ height: 120, padding: '14px 40px 0 40px', flexShrink: 0 }}>
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>三、模型设定与实证结果 · 3.8</Text>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>10</Text>
+    </Box>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#1E4FA8', marginTop: 2, lineHeight: 1.25 }}>提前期曲线：衰减集中在第 1→2 年，2→3 年未见进一步下降</Text>
+    <Box style={{ height: 1, background: '#D6DCE5', marginTop: 12 }} />
+  </Box>
+  <Box style={{ flex: 1, padding: '14px 40px 0 40px', display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', flexShrink: 0 }}>
+      <Image src="assets/fig7.png" style={{ width: 1030, height: 326 }} />
+    </Box>
+    <Box style={{ height: 12, flexShrink: 0 }} />
+    <Box style={{ display: 'flex', flexDirection: 'row', gap: 24, height: 128, flexShrink: 0 }}>
+      <Box style={{ width: 384, height: 128, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16, display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, color: '#1E4FA8', fontWeight: 'bold' }}>H1 · 12 个月</Text>
+        <Text style={{ fontSize: 27, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.2, marginTop: 4 }}>0.1260 / 0.1614</Text>
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.35, marginTop: 4 }}>19,682 行 / 314 正例；测试 4,827 / 83</Text>
+      </Box>
+      <Box style={{ width: 384, height: 128, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16, display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, color: '#1E4FA8', fontWeight: 'bold' }}>H2 · 13—24 个月</Text>
+        <Text style={{ fontSize: 27, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.2, marginTop: 4 }}>0.0755 / 0.0783</Text>
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.35, marginTop: 4 }}>14,485 行 / 255 正例；测试 4,769 / 85</Text>
+      </Box>
+      <Box style={{ width: 384, height: 128, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 16, display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 17, color: '#1E4FA8', fontWeight: 'bold' }}>H3 · 25—36 个月（探索性）</Text>
+        <Text style={{ fontSize: 27, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.2, marginTop: 4 }}>0.0777 / 0.0841</Text>
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.35, marginTop: 4 }}>12,077 行 / 244 正例；测试 2,361 / 46</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 12, flexShrink: 0 }} />
+    <Box style={{ height: 54, background: '#E8EFF8', borderRadius: 10, padding: '0 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', flexShrink: 0 }}>
+      <Text style={{ fontSize: 19, color: '#0E3F8C', lineHeight: 1.4 }}>H3 仅 2021 年一个测试截面（测试正例 46 个），2022—2025 年右删失；共同测试年对照形态一致，属探索性结果。</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 44, padding: '0 40px', flexShrink: 0, display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>中山大学岭南学院 · 《经济金融机器学习》课程项目</Text>
+    <Text style={{ fontSize: 15, color: '#1E4FA8' }}>10</Text>
+  </Box>
+</Slide>
