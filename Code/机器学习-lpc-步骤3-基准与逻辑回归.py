@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-步骤3：规则基线 + 逻辑回归（对接真实建模表）【v1.3 样本 + C 由 7 项基础组选参】
+步骤3：规则基线 + 逻辑回归（对接真实建模表）【v1.4 严格早于 + 验证选参后 train+valid 重拟合】
 
 输入：机器学习-lpc-建模表_带标签.csv（步骤2 产出）
 输出：机器学习-lpc-预测分数.csv（window/split/listed_co_id/symbol/year/dt/label + 四类分数）
@@ -12,7 +12,8 @@
   - B0-b 资产负债率：按 lev 降序（经典困境先行指标）
   - 主模型：L2 逻辑回归，9 项特征（7 基础 + 2 现金流）；
     C ∈ {0.1, 1, 10} 先用 7 项基础组在验证集按 AP 选定，再固定沿用给 9 项主模型。
-      预处理（缩尾 1%/99% / 中位数填补 / 标准化）只在训练集拟合，再套用到验证/测试集。
+      选参阶段（仅训练集拟合预处理+拟合模型、验证集选参）；选定后按 ML1 在训练+验证上
+重拟合预处理与模型，再对测试集评价（temporally clean；不触碰测试集）。
 """
 import numpy as np
 import pandas as pd
@@ -75,19 +76,26 @@ def run_window(df, window, label_col, split_col):
     best_c, best_base_ap = select_c(sub, label_col, split_col)
     print(f"  [{window}] 7 项基础组选定 C={best_c}（验证集 AP={best_base_ap:.4f}）")
 
-    # 2) 9 项主模型，固定 C；预处理只在训练集拟合
+    # 2) 9 项主模型：先训练集拟合、验证集评价（选参信息）；随后 train+valid 重拟合
     X = sub[FEATURES].astype(float)
     train_mask = sub[split_col] == "train"
     val_mask = sub[split_col] == "valid"
+    trainval_mask = train_mask | val_mask
     lower, upper, median, scaler = fit_preprocess(X[train_mask])
     Xtr = transform(X[train_mask], lower, upper, median, scaler)
     Xva = transform(X[val_mask], lower, upper, median, scaler)
-    Xall = transform(X, lower, upper, median, scaler)
 
+    clf_sel = LogisticRegression(C=best_c, solver="lbfgs", max_iter=2000, random_state=SEED)
+    clf_sel.fit(Xtr, y[train_mask])
+    ap_val = average_precision_score(y[val_mask], clf_sel.predict_proba(Xva)[:, 1])
+
+    # 按 ML1 课件：选参冻结后合并 train+valid 重拟合预处理与模型
+    lower, upper, median, scaler = fit_preprocess(X[trainval_mask])
+    Xfit = transform(X[trainval_mask], lower, upper, median, scaler)
+    Xall = transform(X, lower, upper, median, scaler)
     clf = LogisticRegression(C=best_c, solver="lbfgs", max_iter=2000, random_state=SEED)
-    clf.fit(Xtr, y[train_mask])
-    ap_val = average_precision_score(y[val_mask], clf.predict_proba(Xva)[:, 1])
-    print(f"  [{window}] 9 项主模型 固定 C={best_c}，验证集 AP={ap_val:.4f}")
+    clf.fit(Xfit, y[trainval_mask])
+    print(f"  [{window}] 9 项主模型 固定 C={best_c}，验证集 AP={ap_val:.4f}（选参后 train+valid 重拟合）")
 
     # 规则基线（不需训练）
     score_b0c = np.random.RandomState(SEED).rand(len(sub))

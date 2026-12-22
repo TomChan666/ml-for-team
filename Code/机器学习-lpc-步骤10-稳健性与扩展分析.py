@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-步骤10：稳健性与扩展分析（v1.3 口径 + 模型侧 8 项修正后的配套敏感性检验）
+步骤10：稳健性与扩展分析（v1.4 严格早于 + 严格错期 + train+valid 重拟合）
 
 输出：机器学习-lpc-稳健性与扩展分析.csv
 
 主分析口径（步骤3—8）：
   - 样本：沪深主板非金融 A 股（含原中小板），剔除 v1.3 退出名单（2014 前已戴帽的 422 家）
-  - 时点：CSMAR 实际公布日 + 4/30 日终截止（当日公布保留，晚报剔除）
+  - 时点：严格早于（仅提前公布；当日公布剔除）；对照组保留 4/30 日终当日
   - W2：主口径首年已首次 ST 记 0；条件口径剔除首年已 ST 与 D1 前已退市
   - 特征：9 项（7 基础 + 2 现金流），逻辑回归为主模型
   - 选参：C 始终用 7 项基础组在验证集按 AP 选定，再固定沿用给 9/12 项
@@ -98,17 +98,22 @@ def run_lr(sub, label_col, split_col, feats):
     tr = (sub[split_col] == "train").to_numpy()
     va = (sub[split_col] == "valid").to_numpy()
     te = (sub[split_col] == "test").to_numpy()
+    trv = tr | va
     best_c, base_ap = select_c(sub, label_col, split_col)
     X = sub[feats].astype(float)
+    # 选参阶段：训练集拟合、验证集评价
     prep = Prep(X, tr)
-    Xtr_s, Xva_s, Xte_s = prep.transform(X[tr]), prep.transform(X[va]), prep.transform(X[te])
+    clf_sel = LogisticRegression(C=best_c, solver="lbfgs", max_iter=2000, random_state=SEED)
+    clf_sel.fit(prep.transform(X[tr]), y[tr])
+    p_va = clf_sel.predict_proba(prep.transform(X[va]))[:, 1]
+    # 选参冻结后在 train+valid 重拟合
+    prep2 = Prep(X, trv)
     clf = LogisticRegression(C=best_c, solver="lbfgs", max_iter=2000, random_state=SEED)
-    clf.fit(Xtr_s, y[tr])
-    p_va = clf.predict_proba(Xva_s)[:, 1]
-    p_te = clf.predict_proba(Xte_s)[:, 1]
+    clf.fit(prep2.transform(X[trv]), y[trv])
+    p_te = clf.predict_proba(prep2.transform(X[te]))[:, 1]
     return {"AP_valid": safe_ap(y[va], p_va), "AP_base_valid": base_ap,
             "AP_test": safe_ap(y[te], p_te),
-            "AUC_test": safe_auc(y[te], p_te), "超参": f"C={best_c}（7项基础组选定）"}
+            "AUC_test": safe_auc(y[te], p_te), "超参": f"C={best_c}（7项基础组选定；train+valid重拟合）"}
 
 
 def run_rf(sub, label_col, split_col, feats):
@@ -117,26 +122,26 @@ def run_rf(sub, label_col, split_col, feats):
     tr = (sub[split_col] == "train").to_numpy()
     va = (sub[split_col] == "valid").to_numpy()
     te = (sub[split_col] == "test").to_numpy()
+    trv = tr | va
     med = X[tr].median()
-    Xtr_f, Xva_f, Xte_f = X[tr].fillna(med), X[va].fillna(med), X[te].fillna(med)
-    ytr, yva, yte = y[tr], y[va], y[te]
+    Xtr_f, Xva_f = X[tr].fillna(med), X[va].fillna(med)
     best_d, best_ap = None, -np.inf
     for d in DEPTH_GRID:
         rf = RandomForestClassifier(n_estimators=N_TREES, max_depth=d,
                                     min_samples_leaf=MIN_LEAF,
                                     random_state=SEED, n_jobs=-1)
-        rf.fit(Xtr_f, ytr)
-        ap = safe_ap(yva, rf.predict_proba(Xva_f)[:, 1])
+        rf.fit(Xtr_f, y[tr])
+        ap = safe_ap(y[va], rf.predict_proba(Xva_f)[:, 1])
         if not np.isnan(ap) and ap > best_ap:
             best_ap, best_d = ap, d
+    med2 = X[trv].median()
     rf = RandomForestClassifier(n_estimators=N_TREES, max_depth=best_d,
                                 min_samples_leaf=MIN_LEAF,
                                 random_state=SEED, n_jobs=-1)
-    rf.fit(Xtr_f, ytr)
-    p_va = rf.predict_proba(Xva_f)[:, 1]
-    p_te = rf.predict_proba(Xte_f)[:, 1]
-    return {"AP_valid": best_ap, "AP_test": safe_ap(yte, p_te),
-            "AUC_test": safe_auc(yte, p_te), "超参": f"max_depth={best_d}"}
+    rf.fit(X[trv].fillna(med2), y[trv])
+    p_te = rf.predict_proba(X[te].fillna(med2))[:, 1]
+    return {"AP_valid": best_ap, "AP_test": safe_ap(y[te], p_te),
+            "AUC_test": safe_auc(y[te], p_te), "超参": f"max_depth={best_d}（train+valid重拟合）"}
 
 
 def evaluate(df, cat, scheme, window_tuple, feats, model, note=""):
@@ -179,29 +184,28 @@ def main():
     all_df = df[~excl_flag].copy()                         # 含双创，剔退出名单
     gem_df = df[(~excl_flag) & (~df["is_main_board"].astype(bool))].copy()
 
-    # 严格早于 4/30：主样本中剔除「当日公布」观测（标签置 NaN）
-    strict_df = main_df.copy()
-    same_day = strict_df["disclosure_status"] == "当日公布"
-    strict_df.loc[same_day, ["w1_label", "w2_label", "w2_label_excl"]] = np.nan
+    # 对照口径：4/30 日终保留当日公布（使用步骤2 的 *_eod 标签列；仅作稳健性）
+    eod_df = main_df.copy()
+    for main_col, eod_col in [("w1_label", "w1_label_eod"), ("w2_label", "w2_label_eod"),
+                              ("w2_label_excl", "w2_label_excl_eod")]:
+        eod_df[main_col] = main_df[eod_col]
+    same_day = main_df["disclosure_status"] == "当日公布"
     print(f"主样本: {len(main_df)} 行/{main_df['listed_co_id'].nunique()} 主体；"
-          f"严格早于口径剔除当日公布: {same_day.sum()} 行")
+          f"主口径严格早于，主样本剔除当日公布 {same_day.sum()} 行（eod 列仅作对照）")
     print(f"含双创全样本（剔退出名单）: {len(all_df)} 行；仅双创: {len(gem_df)} 行")
 
     rows = []
     both = [W1, W2]
     cases = [
         # (类别, 方案, 数据, 窗口, 特征, 说明)
-        ("A 样本范围", "主样本：沪深主板非金融", main_df, both, F9, "主分析基准（剔422家退出名单）"),
+        ("A 样本范围", "主样本：沪深主板非金融", main_df, both, F9, "主分析基准（严格早于；剔422家退出名单）"),
         ("A 样本范围", "扩展：含创业板+科创板", all_df, both, F9, "沪深主板+双创非金融（剔退出名单）"),
         ("A 样本范围", "仅双创子样本", gem_df, both, F9, "创业板+科创板，仅供参考"),
-        ("B 披露时点", "主口径：当日公布保留", main_df, both, F9, "基准（4/30日终截止）"),
-        ("B 披露时点", "严格早于：剔除当日公布", strict_df, both, F9, "同日公布视为不可得"),
+        ("B 披露时点", "主口径：严格早于（剔除当日公布）", main_df, both, F9, "基准（公布日 < 4/30 决策日）"),
+        ("B 披露时点", "对照：4/30 日终保留当日", eod_df, both, F9, "稳健性对照（旧主口径）"),
         ("C 第二窗口定义", "主口径：首年已ST记0", main_df, [W2], F9, "原方案"),
         ("C 第二窗口定义", "条件口径：剔除首年已ST与D1前退市", main_df,
          [("W2", "w2_label_excl", "w2_split")], F9, "补充分析（D1时仍在险且未首次ST）"),
-        ("D 第二窗口切分", "主口径：组间留空档", main_df, [W2], F9, "train14-17/valid19/test21-22"),
-        ("D 第二窗口切分", "对照：无空档切分", main_df, [("W2", "w2_label", "w2_split_nogap")], F9,
-         "train14-18/valid19-20/test21-22"),
         ("E 特征集", "7 项基础", main_df, both, F7, "H1"),
         ("E 特征集", "9 项主模型（7+2现金流）", main_df, both, F9, "H2 主检验"),
         ("E 特征集", "12 项扩展（+3变化量）", main_df, both, F12, "H3 扩展"),

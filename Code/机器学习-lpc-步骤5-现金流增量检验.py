@@ -13,7 +13,7 @@
     无需中位数填补）的观测；同时报告覆盖率（共同子样本 / 该窗口全部有效切分样本）。
   - 正则强度 C 先用 7 项基础组在共同子样本的验证集选定，再固定沿用给 9 项与 12 项组。
   - 主样本 = in_main_sample（沪深主板非金融，已剔 422 家退出名单）。
-  - 预处理（缩尾 / 中位数填补 / 标准化）各自在训练集拟合。
+  - 选参阶段预处理与模型只在训练集拟合；选参冻结后在训练+验证上重拟合（ML1 流程）。
 """
 import numpy as np
 import pandas as pd
@@ -52,29 +52,37 @@ def run_group(sub, features, label_col, split_col, fixed_C=None):
     train_mask = sub[split_col] == "train"
     val_mask = sub[split_col] == "valid"
     test_mask = sub[split_col] == "test"
+    trainval_mask = train_mask | val_mask
     X = sub[features]
+
+    # 选参阶段：预处理与模型都只在训练集拟合；验证集仅评价
     lower, upper, median, scaler = fit_preprocess(X[train_mask])
     Xtr = transform(X[train_mask], lower, upper, median, scaler)
     Xva = transform(X[val_mask], lower, upper, median, scaler)
-    Xte = transform(X[test_mask], lower, upper, median, scaler)
-    ytr, yva, yte = y[train_mask], y[val_mask], y[test_mask]
 
     if fixed_C is None:
         best_c, best_ap = None, -np.inf
         for c in C_GRID:
             clf = LogisticRegression(C=c, solver="lbfgs", max_iter=2000, random_state=SEED)
-            clf.fit(Xtr, ytr)
-            ap = average_precision_score(yva, clf.predict_proba(Xva)[:, 1])
+            clf.fit(Xtr, y[train_mask])
+            ap = average_precision_score(y[val_mask], clf.predict_proba(Xva)[:, 1])
             if ap > best_ap:
                 best_ap, best_c = ap, c
         chosen_c = best_c
     else:
         chosen_c = fixed_C
 
+    clf_sel = LogisticRegression(C=chosen_c, solver="lbfgs", max_iter=2000, random_state=SEED)
+    clf_sel.fit(Xtr, y[train_mask])
+    ap_val = average_precision_score(y[val_mask], clf_sel.predict_proba(Xva)[:, 1])
+
+    # 按 ML1：选参冻结后预处理与模型在训练+验证上重拟合
+    lower, upper, median, scaler = fit_preprocess(X[trainval_mask])
+    Xfit = transform(X[trainval_mask], lower, upper, median, scaler)
+    Xte = transform(X[test_mask], lower, upper, median, scaler)
     clf = LogisticRegression(C=chosen_c, solver="lbfgs", max_iter=2000, random_state=SEED)
-    clf.fit(Xtr, ytr)
-    ap_test = average_precision_score(yte, clf.predict_proba(Xte)[:, 1])
-    ap_val = average_precision_score(yva, clf.predict_proba(Xva)[:, 1])
+    clf.fit(Xfit, y[trainval_mask])
+    ap_test = average_precision_score(y[test_mask], clf.predict_proba(Xte)[:, 1])
     return ap_test, ap_val, chosen_c
 
 

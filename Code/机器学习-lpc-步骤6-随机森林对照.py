@@ -11,7 +11,8 @@
   - max_depth 在 {3, 5} 两档中，用验证集按平均精确率(AP)选定
 逻辑回归对照：
   - 9 项特征，C ∈ {0.1, 1, 10} 先用 7 项基础组在验证集选优，再固定沿用给 9 项；
-  - 预处理（缩尾/填补/标准化）只在训练集拟合；RF 只做中位数填补（训练集中位数）。
+  - 选参阶段（训练集拟合、验证集选参）；选参冻结后在训练+验证上重拟合预处理与模型（ML1 流程）。
+  - RF 只做中位数填补（训练/重拟合阶段中位数）。
 
 主样本限定 in_main_sample（沪深主板非金融，剔除 422 家退出名单）。
 """
@@ -57,12 +58,24 @@ def eval_lr(sub, label_col, split_col):
         ap = average_precision_score(yva, clf.predict_proba(Xb_va)[:, 1])
         if ap > best_ap:
             best_ap, best_c = ap, c
-    # 2) 固定 C 给 9 项主模型
-    Xtr, Xva, Xte, ytr, yva, yte = lr_matrices(sub, FEATURES, label_col, split_col)
+    # 2) 固定 C 给 9 项主模型；选参冻结后在 train+valid 上重拟合预处理与模型
+    y = sub[label_col].astype(int)
+    tr = (sub[split_col] == "train").to_numpy()
+    va = (sub[split_col] == "valid").to_numpy()
+    te = (sub[split_col] == "test").to_numpy()
+    trv = tr | va
+    X = sub[FEATURES].astype(float)
+    Xfit_raw = X[trv]
+    lo, hi, med = Xfit_raw.quantile(0.01), Xfit_raw.quantile(0.99), Xfit_raw.median()
+    def _lr(d):
+        return d.fillna(med).clip(lo, hi, axis=1)
+    scaler = StandardScaler().fit(_lr(Xfit_raw))
+    Xfit = scaler.transform(_lr(Xfit_raw))
+    Xte = scaler.transform(_lr(X[te]))
     clf = LogisticRegression(C=best_c, solver="lbfgs", max_iter=2000, random_state=SEED)
-    clf.fit(Xtr, ytr)
+    clf.fit(Xfit, y[trv].to_numpy())
     p = clf.predict_proba(Xte)[:, 1]
-    return average_precision_score(yte, p), roc_auc_score(yte, p), best_c
+    return average_precision_score(y[te].to_numpy(), p), roc_auc_score(y[te].to_numpy(), p), best_c
 
 
 def eval_rf(sub, label_col, split_col):
@@ -82,10 +95,13 @@ def eval_rf(sub, label_col, split_col):
         ap = average_precision_score(yva, rf.predict_proba(Xva)[:, 1])
         if ap > best_ap:
             best_ap, best_d = ap, d
+    # 选参冻结后在 train+valid 上重拟合（中位数也只用 train+valid）
+    trv = tr | va
+    med = X[trv].median()
     rf = RandomForestClassifier(n_estimators=200, min_samples_leaf=20,
                                 max_depth=best_d, random_state=SEED, n_jobs=-1)
-    rf.fit(Xtr, ytr)
-    p = rf.predict_proba(Xte)[:, 1]
+    rf.fit(X[trv].fillna(med), y[trv])
+    p = rf.predict_proba(X[te].fillna(med))[:, 1]
     return average_precision_score(yte, p), roc_auc_score(yte, p), best_d
 
 

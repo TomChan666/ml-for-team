@@ -1,0 +1,197 @@
+{
+  "rules": "strict earlier disclosure; label end strictly before next decision; train+valid refit",
+  "folds": [
+    {
+      "train_max_end": "2017-04-30",
+      "valid_min_dt": "2018-04-30",
+      "valid_max_end": "2020-04-30",
+      "test_min_dt": "2021-04-30",
+      "window": "W1",
+      "origin": 2020,
+      "train_years": [
+        2012,
+        2013,
+        2014,
+        2015
+      ],
+      "valid_years": [
+        2017,
+        2018
+      ],
+      "test_years": [
+        2020
+      ],
+      "train_n": 6671,
+      "train_pos": 92,
+      "valid_n": 4220,
+      "valid_pos": 92,
+      "test_n": 2117,
+      "test_pos": 19
+    },
+    {
+      "train_max_end": "2018-04-30",
+      "valid_min_dt": "2019-04-30",
+      "valid_max_end": "2021-04-30",
+      "test_min_dt": "2022-04-30",
+      "window": "W1",
+      "origin": 2021,
+      "train_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "valid_years": [
+        2018,
+        2019
+      ],
+      "test_years": [
+        2021
+      ],
+      "train_n": 8608,
+      "train_pos": 111,
+      "valid_n": 3923,
+      "valid_pos": 59,
+      "test_n": 2145,
+      "test_pos": 18
+    },
+    {
+      "train_max_end": "2019-04-30",
+      "valid_min_dt": "2020-04-30",
+      "valid_max_end": "2022-04-30",
+      "test_min_dt": "2023-04-30",
+      "window": "W1",
+      "origin": 2022,
+      "train_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "valid_years": [
+        2019,
+        2020
+      ],
+      "test_years": [
+        2022
+      ],
+      "train_n": 10774,
+      "train_pos": 161,
+      "valid_n": 3986,
+      "valid_pos": 36,
+      "test_n": 2408,
+      "test_pos": 37
+    },
+    {
+      "train_max_end": "2020-04-30",
+      "valid_min_dt": "2021-04-30",
+      "valid_max_end": "2023-04-30",
+      "test_min_dt": "2024-04-30",
+      "window": "W1",
+      "origin": 2023,
+      "train_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "valid_years": [
+        2020,
+        2021
+      ],
+      "test_years": [
+        2023
+      ],
+      "train_n": 12828,
+      "train_pos": 203,
+      "valid_n": 4262,
+      "valid_pos": 37,
+      "test_n": 2161,
+      "test_pos": 29
+    },
+    {
+      "train_max_end": "2016-04-30",
+      "valid_min_dt": "2017-04-30",
+      "valid_max_end": "2020-04-30",
+      "test_min_dt": "2021-04-30",
+      "window": "W2",
+      "origin": 2020,
+      "train_years": [
+        2012,
+        2013
+      ],
+      "valid_years": [
+        2016,
+        2017
+      ],
+      "test_years": [
+        2020
+      ],
+      "train_n": 3257,
+      "train_pos": 49,
+      "valid_n": 4103,
+      "valid_pos": 106,
+      "test_n": 2117,
+      "test_pos": 25
+    },
+    {
+      "train_max_end": "2017-04-30",
+      "valid_min_dt": "2018-04-30",
+      "valid_max_end": "2021-04-30",
+      "test_min_dt": "2022-04-30",
+      "window": "W2",
+      "origin": 2021,
+      "train_years": [
+        2012,
+        2013,
+        2014
+      ],
+      "valid_years": [
+        2017,
+        2018
+      ],
+      "test_years": [
+        2021
+      ],
+      "train_n": 4916,
+      "train_pos": 71,
+      "valid_n": 4220,
+      "valid_pos": 86,
+      "test_n": 2145,
+      "test_pos": 30
+    },
+    {
+      "train_max_end": "2018-04-30",
+      "valid_min_dt": "2019-04-30",
+      "valid_max_end": "2022-04-30",
+      "test_min_dt": "2023-04-30",
+      "window": "W2",
+      "origin": 2022,
+      "train_years": [
+        2012,
+        2013,
+        2014,
+        2015
+      ],
+      "valid_years": [
+        2018,
+        2019
+      ],
+      "test_years": [
+        2022
+      ],
+      "train_n": 6671,
+      "train_pos": 90,
+      "valid_n": 3923,
+      "valid_pos": 48,
+      "test_n": 2408,
+      "test_pos": 47
+    }
+  ]
+}

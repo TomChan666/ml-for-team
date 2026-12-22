@@ -92,7 +92,7 @@ def fig1():
             ax.text(b.get_x() + b.get_width() / 2, b.get_height(), fmt.format(v),
                     ha="center", va="bottom", fontsize=8.5)
         ax.set_ylim(0, max(d[col]) * 1.18)
-    fig.suptitle("图1　两窗口时间切分的样本与正例分布（v1.3 主样本：沪深主板非金融，剔 422 家退出名单）", fontsize=11)
+    fig.suptitle("图1　两窗口时间切分的样本与正例分布（v1.4 严格早于主样本：沪深主板非金融，剔 422 家退出名单）", fontsize=11)
     fig.tight_layout(rect=[0, 0, 1, 0.95])
     fig.savefig(OUT / "fig1_样本切分.png", bbox_inches="tight")
     plt.close(fig)
@@ -147,7 +147,7 @@ def fig3():
         ax.set_xlabel("评分截面年份")
         ax.set_ylabel("测试年 AP")
     axes[0].legend(fontsize=8, loc="upper left", frameon=False)
-    fig.suptitle("图3　测试集逐年 AP：主样本各年度模型排序（v1.3）", fontsize=12)
+    fig.suptitle("图3　测试集逐年 AP：主样本各年度模型排序（v1.4）", fontsize=12)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(OUT / "fig3_逐年AP.png", bbox_inches="tight")
     plt.close(fig)
@@ -167,7 +167,7 @@ def fig4():
     ax.set_xticks(range(1, 13))
     ax.set_xlabel("首次风险警示公告月份")
     ax.set_ylabel("事件数（家）")
-    ax.set_title("(a) 540 个首次事件的公告月份分布（v1.3 全历史）", fontsize=10.5)
+    ax.set_title("(a) 540 个首次事件的公告月份分布（v1.4 全历史）", fontsize=10.5)
     for b in bars:
         if b.get_height() > 0:
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5,
@@ -195,7 +195,7 @@ def fig4():
     ax.set_title("(b) 前5%名额命中正例的提前天数", fontsize=10.5)
     for i, g in enumerate(data, 1):
         ax.text(i, np.median(g) + 22, f"中位 {np.median(g):.0f} 天", ha="center", fontsize=8)
-    fig.suptitle("图4　公告季节性决定提前天数的月份集中（v1.3 全历史 540 个首次 ST 事件）", fontsize=12)
+    fig.suptitle("图4　公告季节性决定提前天数的月份集中（v1.4 全历史 540 个首次 ST 事件）", fontsize=12)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig(OUT / "fig4_提前天数与事件月份.png", bbox_inches="tight")
     plt.close(fig)

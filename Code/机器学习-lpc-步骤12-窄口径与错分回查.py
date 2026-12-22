@@ -17,6 +17,8 @@
   - 样本 = 主样本切分内有效行（与宽口径相同），仅「财务类」首次警示计正例；
   - 窗内首次警示但原因为 其他/规范类/混合 的行视为竞争事件，从训练/验证/测试剔除；
   - 其余（窗内无事件）保持 0；W2 主口径中首年已 ST 记 0 的处理沿用宽口径。
+  - 选参阶段训练集拟合；选参冻结后在 train+valid 上重拟合（ML1 流程）。
+  - v1.4：严格早于口径 + 严格错期固定切分（标签列由步骤2 产出）。
   - 模型与主分析共享：9 项特征（7 基础 + 2 现金流）、L2 逻辑回归、C∈{0.1,1,10}
     由 7 项基础组在验证集按 AP 选定后固定给 9 项、预处理仅在训练集拟合、
     同分按证券代码升序。
@@ -178,15 +180,21 @@ def narrow_window(df, window, label_col, split_col, broad_scores):
         if ap_v > best_val:
             best_val, best_c = ap_v, c
 
-    # 2) 9 项窄口径逻辑回归（固定 C，预处理只在训练集拟合）
+    # 2) 9 项窄口径逻辑回归（固定 C；选参阶段训练集拟合，之后 train+valid 重拟合）
     lo, hi, med, mu, sd = fit_preprocess(sub.loc[tr, FEATURES].astype(float))
-    Xall = transform(sub[FEATURES].astype(float), lo, hi, med, mu, sd)
-    wn, bn = fit_logistic(Xall[tr], y[tr], best_c)
+    Xall_sel = transform(sub[FEATURES].astype(float), lo, hi, med, mu, sd)
+    # 选参阶段模型的验证 AP（仅留档核对；测试分数用重拟合模型）
+    wsel, bsel = fit_logistic(Xall_sel[tr], y[tr], best_c)
+    ap9_val_sel = ap_score(y[va], predict_logistic(Xall_sel[va], wsel, bsel))
+    trv = tr | va
+    lo2, hi2, med2, mu2, sd2 = fit_preprocess(sub.loc[trv, FEATURES].astype(float))
+    Xall = transform(sub[FEATURES].astype(float), lo2, hi2, med2, mu2, sd2)
+    wn, bn = fit_logistic(Xall[trv], y[trv], best_c)
     s_narrow = predict_logistic(Xall, wn, bn)
 
     # 3) 对照分数：M0 常数、M1 -ROA、宽口径原分数（不重训）
     s_m0 = np.full(len(sub), float(y[tr].mean()))
-    s_m1 = -sub["roa"].astype(float).fillna(med["roa"]).to_numpy()
+    s_m1 = -sub["roa"].astype(float).fillna(med2["roa"]).to_numpy()
     s_broad = broad_scores.reindex(pd.MultiIndex.from_frame(
         sub[["listed_co_id", "year"]])).to_numpy()
     assert not np.isnan(s_broad).any(), "宽口径分数缺失"
@@ -195,7 +203,7 @@ def narrow_window(df, window, label_col, split_col, broad_scores):
         ("M0_常数分数", s_m0, "训练集窄口径正例率（常数）"),
         ("M1_-ROA", s_m1, "单指标 −ROA（训练集中位数填补）"),
         ("M2_宽口径逻辑回归(原分数,不重训)", s_broad, "宽口径 9 项 LR 分数直接用于窄口径正例"),
-        ("M2n_窄口径逻辑回归(另拟合)", s_narrow, f"9 项 LR，C={best_c}（7 项基础组窄口径验证集 AP={best_val:.4f} 选定）"),
+        ("M2n_窄口径逻辑回归(另拟合)", s_narrow, f"9 项 LR，C={best_c}（7 项基础组窄口径验证集 AP={best_val:.4f} 选定；train+valid 重拟合，选参阶段 9 项验证 AP={ap9_val_sel:.4f}）"),
     ]
 
     rows = []

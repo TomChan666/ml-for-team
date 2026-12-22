@@ -1,3 +1,2 @@
 window,split,listed_co_id,symbol,short_name,year,dt,listing_date,delist_date,timing_status,legacy_label,label_after_exclusion
 W1,train,105075,601313,江南嘉捷,2017,2018-04-30,2012-01-16,2018-02-28,评分日前已退市,0.0,
-W2,train,105075,601313,江南嘉捷,2017,2018-04-30,2012-01-16,2018-02-28,评分日前已退市,0.0,

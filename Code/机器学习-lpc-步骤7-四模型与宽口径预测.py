@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-步骤7：四模型对比 + 宽口径测试预测表（含第二窗条件分析）【v1.3 样本 + 7项选C + 同分按代码】
+步骤7：四模型对比 + 宽口径测试预测表（含第二窗条件分析）【v1.4 严格早于 + 7项选C + train+valid 重拟合】
 
 四个主模型（严格对齐方案「常数分数 / 单指标 / 逻辑回归 / 随机森林」）：
   M0 常数分数   训练集正例率作常数。无信息下界，AP 理论值 = 正例率。
@@ -16,6 +16,8 @@
 
 口径：
   - 主样本 = in_main_sample（沪深主板非金融，已剔 422 家退出名单；按年板块/行业）。
+  - v1.4 严格早于口径：仅提前公布进入主口径标签；固定切分为严格错期版本。
+  - 选参阶段（训练集拟合、验证集选参）；冻结后在 train+valid 上重拟合后再评价测试集（ML1 流程）。
   - 主口径：W1 / W2 主分析（W2 首年已 ST 记 0）。
   - 条件分析：W2 条件分母（D1 时仍上市且尚未首次 ST；剔除首年已 ST 与 D1 前退市）。
   - 预测宽表含「口径」列：主口径 / 条件分析；同分按证券代码升序。
@@ -108,11 +110,11 @@ def run_window(df, window, scheme, label_col, split_col):
     best_c, base_val_ap = select_c_base(sub, label_col, split_col, y, tr, va)
     print(f"  [{window}/{scheme}] 7 项基础组选定 C={best_c}（验证集 AP={base_val_ap:.4f}）")
 
-    # ---- 9 项主模型预处理 ----
+    # ---- 选参阶段（仅训练集拟合）：9 项主模型、M1 基准 ----
     X = sub[FEATURES].astype(float)
     Xtr = X[tr]
+    trv = tr | va
     lower, upper, median, scaler = fit_preprocess(Xtr)
-    Xall_s = transform(X, lower, upper, median, scaler)
     Xtr_s = transform(Xtr, lower, upper, median, scaler)
     Xva_s = transform(X[va], lower, upper, median, scaler)
     ytr, yva = y[tr], y[va]
@@ -127,18 +129,21 @@ def run_window(df, window, scheme, label_col, split_col):
     # ---- M1 -ROA：单指标基准 ----
     scores["M1_-ROA"] = -X["roa"].fillna(median["roa"]).to_numpy()
 
-    # ---- M2 逻辑回归：固定 7 项选定的 C ----
+    # ---- M2 逻辑回归：固定 7 项选定的 C；选参冻结后在 train+valid 重拟合 ----
+    clf_sel = LogisticRegression(C=best_c, solver="lbfgs", max_iter=2000, random_state=SEED)
+    clf_sel.fit(Xtr_s, ytr)
+    val_ap9 = average_precision_score(yva, clf_sel.predict_proba(Xva_s)[:, 1])
+    lower2, upper2, median2, scaler2 = fit_preprocess(X[trv])
+    Xall_s2 = transform(X, lower2, upper2, median2, scaler2)
     clf = LogisticRegression(C=best_c, solver="lbfgs", max_iter=2000, random_state=SEED)
-    clf.fit(Xtr_s, ytr)
-    val_ap9 = average_precision_score(yva, clf.predict_proba(Xva_s)[:, 1])
-    scores["M2_逻辑回归"] = clf.predict_proba(Xall_s)[:, 1]
-    print(f"  [{window}/{scheme}] M2 9项主模型 固定 C={best_c}（验证集 AP={val_ap9:.4f}）")
+    clf.fit(transform(X[trv], lower2, upper2, median2, scaler2), y[trv])
+    scores["M2_逻辑回归"] = clf.predict_proba(Xall_s2)[:, 1]
+    print(f"  [{window}/{scheme}] M2 9项主模型 固定 C={best_c}（验证集 AP={val_ap9:.4f}，train+valid 重拟合）")
 
-    # ---- M3 随机森林：验证集 AP 选 max_depth ----
+    # ---- M3 随机森林：验证集 AP 选 max_depth；选参冻结后在 train+valid 重拟合 ----
     Xtr_f = Xtr.fillna(median)
     Xva_f = X[va].fillna(median)
-    Xall_f = X.fillna(median)
-    best_d, best_rf_ap, best_rf = None, -np.inf, None
+    best_d, best_rf_ap = None, -np.inf
     for d in DEPTH_GRID:
         rf = RandomForestClassifier(n_estimators=N_TREES, max_depth=d,
                                     min_samples_leaf=MIN_LEAF,
@@ -147,9 +152,14 @@ def run_window(df, window, scheme, label_col, split_col):
         ap = average_precision_score(yva, rf.predict_proba(Xva_f)[:, 1])
         print(f"  [{window}/{scheme}] M3 RF max_depth={d} 验证集 AP={ap:.4f}")
         if ap > best_rf_ap:
-            best_rf_ap, best_d, best_rf = ap, d, rf
-    scores["M3_随机森林"] = best_rf.predict_proba(Xall_f)[:, 1]
-    print(f"  [{window}/{scheme}] M3 选定 max_depth={best_d}（验证集 AP={best_rf_ap:.4f}）")
+            best_rf_ap, best_d = ap, d
+    med2 = X[trv].median()
+    rf = RandomForestClassifier(n_estimators=N_TREES, max_depth=best_d,
+                                min_samples_leaf=MIN_LEAF,
+                                random_state=SEED, n_jobs=-1)
+    rf.fit(X[trv].fillna(med2), y[trv])
+    scores["M3_随机森林"] = rf.predict_proba(X.fillna(med2))[:, 1]
+    print(f"  [{window}/{scheme}] M3 选定 max_depth={best_d}（验证集 AP={best_rf_ap:.4f}，train+valid 重拟合）")
 
     # ---- 附加基线 ----
     scores["B0a_净资产为负"] = (sub["lev"] > 1).to_numpy(dtype=float)

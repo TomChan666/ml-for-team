@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-步骤2：时间切分与两窗口标签（对接真实建模表）【v1.3 换表 + 条件分母/筛选流水修正】
+步骤2：时间切分与两窗口标签（对接真实建模表）【v1.4 严格早于 + 严格错期切分】
 
 输入：机器学习-lpc-建模表.csv（步骤1 产出）
 输出：
@@ -11,14 +11,15 @@
   机器学习-lpc-退市无警示记零清单.csv（正式退市且退市前无警示记 0，单列）
   机器学习-lpc-标签未知原因统计.csv
 
-口径（v1.2/v1.3）：
-  1. 评分时点：CSMAR 实际公布日 + 4/30 日终截止，预测自 5/1 起算（E > Dt）。
-       - 提前公布 / 当日公布：主口径保留；
-       - 晚报（公布日 > Dt）、无披露日：主口径剔除（置标签 NaN，保留行）。
+口径（v1.4）：
+  1. 评分时点：CSMAR 实际公布日，按《04-5》只有日期时约定「公布日严格早于决策日」：
+       - 主口径仅保留「提前公布」；当日公布、晚报、无披露日均不进入主口径标签（置 NaN，保留行）；
+       - 当日公布保留口径（w1_label_eod 等）仅作稳健性对照。
   2. 样本：主样本 = 沪深主板非金融、且不在 422 家退出名单（in_main_sample）；
      退出名单整家退出建模样本（保留在表内，状态列标出）。
-  3. 第一窗 W1：训练 2015—2019 / 验证 2020—2021 / 测试 2022—2023。
-     第二窗 W2 主分析：训练 2014—2017 / 验证 2019 / 测试 2021—2022（2018、2020 留空档）。
+  3. 严格错期固定切分（训练/验证标签结束日必须严格早于下一阶段最早决策日）：
+     W1：训练 2015—2018 / 验证 2020 / 测试 2022—2023；
+     W2 主分析：训练 2014—2015 / 验证 2018 / 测试 2021—2022。
   4. W2 主分析：第一年已首次 ST 记 0 并单独报告数量（w2_feature... 列）；
      W2 条件分析（w2_label_excl）＝ D 时在险，且 D1 时仍上市、尚未首次警示：
         首年已首次 ST 剔除；D1 前已退市剔除（不仅剔除首年已 ST）。
@@ -35,9 +36,8 @@ OUT = Path(__file__).resolve().parent
 DATA_END = pd.Timestamp("2025-12-30")  # 事件数据截止日（STK_ITEMCHANGE 最大日期）
 
 # 时间切分（截面年份 year）
-SPLIT_W1 = {"train": (2015, 2019), "valid": (2020, 2021), "test": (2022, 2023)}
-SPLIT_W2 = {"train": (2014, 2017), "valid": (2019, 2019), "test": (2021, 2022)}  # 2018/2020 留空档
-SPLIT_W2_NOGAP = {"train": (2014, 2018), "valid": (2019, 2020), "test": (2021, 2022)}
+SPLIT_W1 = {"train": (2015, 2018), "valid": (2020, 2020), "test": (2022, 2023)}
+SPLIT_W2 = {"train": (2014, 2015), "valid": (2018, 2018), "test": (2021, 2022)}
 
 
 def assign_split(year, spec):
@@ -77,7 +77,9 @@ def main():
     late = df["disclosure_status"] == "晚报"
     same_day = df["disclosure_status"] == "当日公布"
     no_disc = df["disclosure_status"] == "无披露日"
-    info_bad = timing_bad | late | no_disc
+    # v1.4 主口径：仅提前公布；当日公布不进入主口径（置标签 NaN，保留行）
+    info_bad = timing_bad | late | no_disc | same_day
+    info_bad_eod = timing_bad | late | no_disc  # 稳健性对照：4/30 日终保留当日
     left_censor = df["event"].notna() & (df["event"] <= df["dt"])
     w1_complete = df["w1_end"] <= DATA_END
     w2_complete = df["w2_end"] <= DATA_END
@@ -99,11 +101,11 @@ def main():
     legacy2[w2_pos] = 1.0
     legacy2[w2_neg & w2_complete] = 0.0
 
-    # W1 主口径
+    # W1 主口径（严格早于）
     w1_label = legacy1.copy()
     w1_label[info_bad | excluded] = np.nan
 
-    # W2 主口径：有效随访中第一年已 ST 记 0（仅剔除 退出/左删失/时点异常/晚报/右删失）
+    # W2 主口径：有效随访中第一年已 ST 记 0（仅剔除 退出/左删失/时点异常/晚报/当日公布/右删失）
     base_valid_w2 = ~excluded & ~left_censor & ~info_bad & w2_complete
     w2_label = pd.Series(np.nan, index=df.index)
     w2_label[base_valid_w2] = 0.0
@@ -115,12 +117,36 @@ def main():
     w2_label_excl[cond_valid_w2] = 0.0
     w2_label_excl[cond_valid_w2 & w2_pos] = 1.0
 
+    # 对照口径（仅作稳健性）：4/30 日终保留当日公布，其余判断同主口径
+    w1_label_eod = legacy1.copy()
+    w1_label_eod[info_bad_eod | excluded] = np.nan
+    base_valid_w2_eod = ~excluded & ~left_censor & ~info_bad_eod & w2_complete
+    w2_label_eod = pd.Series(np.nan, index=df.index)
+    w2_label_eod[base_valid_w2_eod] = 0.0
+    w2_label_eod[base_valid_w2_eod & w2_pos] = 1.0
+    cond_valid_w2_eod = base_valid_w2_eod & ~w2_first_year_st & ~delist_by_d1
+    w2_label_excl_eod = pd.Series(np.nan, index=df.index)
+    w2_label_excl_eod[cond_valid_w2_eod] = 0.0
+    w2_label_excl_eod[cond_valid_w2_eod & w2_pos] = 1.0
+
     df["w1_label"] = w1_label
     df["w2_label"] = w2_label
     df["w2_label_excl"] = w2_label_excl
+    df["w1_label_eod"] = w1_label_eod
+    df["w2_label_eod"] = w2_label_eod
+    df["w2_label_excl_eod"] = w2_label_excl_eod
     df["w1_split"] = df["year"].map(lambda y: assign_split(y, SPLIT_W1))
     df["w2_split"] = df["year"].map(lambda y: assign_split(y, SPLIT_W2))
-    df["w2_split_nogap"] = df["year"].map(lambda y: assign_split(y, SPLIT_W2_NOGAP))
+
+    # 严格错期自检：前一段的窗口结束日必须严格早于后一段最早决策日
+    for sp, end_col in [("w1_split", "w1_end"), ("w2_split", "w2_end")]:
+        for a, b in [("train", "valid"), ("valid", "test")]:
+            da = df.loc[df[sp] == a, end_col]
+            db = df.loc[df[sp] == b, "dt"]
+            if len(da) and len(db):
+                assert da.max() < db.min(), (
+                    f"{sp} {a}->{b} 时间越界: max(end)={da.max()} >= min(dt)={db.min()}"
+                )
 
     # 单列标志：退市无警示记 0、首年已 ST 记 0
     w1_valid = ~excluded & ~left_censor & ~info_bad & w1_complete
@@ -145,7 +171,9 @@ def main():
         st[m] = "时点异常-" + df.loc[m, "timing_status"]
         m = ~excluded & ~left_censor & ~timing_bad & late
         st[m] = "晚报（公布日晚于4/30）"
-        m = ~excluded & ~left_censor & ~timing_bad & ~late & no_disc
+        m = ~excluded & ~left_censor & ~timing_bad & ~late & same_day
+        st[m] = "当日公布（严格早于口径剔除）"
+        m = ~excluded & ~left_censor & ~timing_bad & ~late & ~same_day & no_disc
         st[m] = "无披露日"
         comp = w1_complete if window == "W1" else w2_complete
         m = ~excluded & ~left_censor & ~info_bad & ~comp
@@ -177,8 +205,8 @@ def main():
                          ("w2_cond", "w2_split", "w2_label_excl")]:
         entered = df[lab].notna()
         assert df.loc[entered, "timing_status"].eq("正常").all(), f"{col}: 时点异常观测计入标签"
-        assert df.loc[entered, "disclosure_status"].isin(["提前公布", "当日公布"]).all(), \
-            f"{col}: 晚报/无披露日观测计入标签"
+        assert df.loc[entered, "disclosure_status"].eq("提前公布").all(), \
+            f"{col}: 仅提前公布可进入 v1.4 主口径标签"
         assert not df.loc[entered, "is_excluded_pre2014"].any(), f"{col}: 退出名单计入标签"
 
     # ---------- 统计输出 ----------
@@ -189,6 +217,7 @@ def main():
           f"其中同时已戴帽 {(left_censor & (df['timing_status'] == '评分日前已退市')).sum()} 行")
     print(f"披露时点: {df['disclosure_status'].value_counts().to_dict()}")
     print(f"晚报剔除行（全表）: {late.sum()}；其中主样本 {int((late & df['in_main_sample']).sum())}")
+    print(f"当日公布剔除行（严格早于，全表）: {same_day.sum()}；其中主样本 {int((same_day & df['in_main_sample']).sum())}")
     print(f"W1 右删失（随访不足，全表）: {(~w1_complete).sum()}")
     print(f"W2 右删失（随访不足，全表）: {(~w2_complete).sum()}")
     n_fy = int((base_valid_w2 & w2_first_year_st).sum())
@@ -243,6 +272,14 @@ def main():
     late_df.to_csv(OUT / "机器学习-lpc-晚报剔除清单.csv", index=False)
     print(f"晚报剔除清单: {len(late_df)} 行（主样本 {int(late_df['in_main_sample'].sum())} 行）")
 
+    # ---------- 当日公布剔除清单（严格早于口径） ----------
+    same_df = df[same_day][late_cols].copy()
+    same_df["days_before_dt"] = (pd.to_datetime(same_df["dt"]) -
+                                  pd.to_datetime(same_df["disclose_date"])).dt.days
+    same_df = same_df.sort_values(["in_main_sample", "board", "year", "symbol"]).reset_index(drop=True)
+    same_df.to_csv(OUT / "机器学习-lpc-当日公布剔除清单.csv", index=False)
+    print(f"当日公布剔除清单: {len(same_df)} 行（主样本 {int(same_df['in_main_sample'].sum())} 行）")
+
     # ---------- 退市无警示记零清单 ----------
     zero_rows = []
     for w, flag_col, lab in [("W1", "w1_delist_no_event_zero", "w1_label"),
@@ -285,6 +322,7 @@ def main():
                     ("时点异常-尚未上市", (df.loc[idx, "timing_status"] == "评分日尚未上市")),
                     ("时点异常-已退市", (df.loc[idx, "timing_status"] == "评分日前已退市")),
                     ("晚报", late.loc[idx]),
+                    ("当日公布", same_day.loc[idx]),
                     ("无披露日", no_disc.loc[idx]),
                 ]
                 for name, cond_s in steps:
@@ -342,8 +380,8 @@ def main():
     print("\n全表（含双创、不含退出名单）W1/W2 有效样本行数（仅参考）:",
           int(((df.loc[~excluded, "w1_split"] != "") & df.loc[~excluded, "w1_label"].notna()).sum()),
           int(((df.loc[~excluded, "w2_split"] != "") & df.loc[~excluded, "w2_label"].notna()).sum()))
-    print("W2 空档年行数（2018, 2020，主样本）:",
-          main_df[main_df["year"].isin([2018, 2020])].shape[0])
+    print("W2 未纳入切分年（2016、2017、2019、2020）行数（主样本）:",
+          main_df[main_df["year"].isin([2016, 2017, 2019, 2020])].shape[0])
 
     out_path = OUT / "机器学习-lpc-建模表_带标签.csv"
     df.to_csv(out_path, index=False)
