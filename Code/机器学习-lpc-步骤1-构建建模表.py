@@ -152,6 +152,9 @@ def main():
     fin = fin.merge(cf_use, on=["stkcd", "accper"], how="left")
     fin["year"] = fin["accper"].str[:4].astype(int)
     fin["stkcd"] = fin["stkcd"].astype(str).str.zfill(6)
+    # v1.5：保留含 2011 的完整面板用于计算 2012 年滞后/变化量；主建模表仍只保留 2012—2025
+    fin_all = fin.copy()
+    fin = fin[fin["year"].between(YEAR_MIN, YEAR_MAX)].copy()
 
     # 未匹配名录的财报代码（缺名录）→ 明细另存
     nl_symbols = set(nl["symbol"].unique())
@@ -210,6 +213,20 @@ def main():
     prev_cols = ["listed_co_id", "year", "total_assets", "revenue", "roa", "lev", "ocf_ta"]
     prev = m[prev_cols].copy()
     prev["year"] = prev["year"] + 1
+    # v1.5：2011 年财报作为 2012 年的滞后基期（仅在 2012 行使用；2013 起仍用 m 内相邻年）
+    f11 = fin_all[fin_all["year"] == 2011].copy()
+    if len(f11):
+        f11["roa"] = f11["net_profit"] / f11["total_assets"].where(f11["total_assets"] > 0)
+        f11["lev"] = f11["total_liabilities"] / f11["total_assets"].where(f11["total_assets"] > 0)
+        f11["ocf_ta"] = f11["cfo_net"] / f11["total_assets"].where(f11["total_assets"] > 0)
+        code2co = (m.loc[m["year"] == 2012, ["stkcd", "listed_co_id"]]
+                   .drop_duplicates("stkcd").set_index("stkcd")["listed_co_id"].to_dict())
+        f11["listed_co_id"] = f11["stkcd"].map(code2co)
+        f11 = f11.dropna(subset=["listed_co_id"]).drop_duplicates("listed_co_id")
+        p11 = f11[["listed_co_id", "year", "total_assets", "revenue", "roa", "lev", "ocf_ta"]].copy()
+        p11["year"] = 2012
+        prev = pd.concat([prev, p11], ignore_index=True)
+    prev = prev.drop_duplicates(["listed_co_id", "year"], keep="last")
     prev = prev.rename(columns={
         "total_assets": "total_assets_prev", "revenue": "revenue_prev",
         "roa": "roa_prev", "lev": "lev_prev", "ocf_ta": "ocf_ta_prev",
